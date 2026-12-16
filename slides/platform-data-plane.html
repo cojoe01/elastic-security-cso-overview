@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>One platform, one data plane</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:960px;margin-top:14px}
+  .row{position:absolute;left:72px;right:72px;top:238px;display:grid;gap:22px;z-index:2}
+  .row.n3{grid-template-columns:repeat(3,1fr)}
+  .row.n4{grid-template-columns:repeat(4,1fr)}
+  .row.n5{grid-template-columns:repeat(5,1fr);gap:34px}
+  .row .card{min-height:236px;padding:20px 22px}
+  .row .card .tag{color:var(--blue);margin-bottom:10px}
+  .row .card h3{font-size:21px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+  .row .card p{font-size:14.5px;line-height:1.5;color:var(--char)}
+  .row .card p+p{margin-top:8px}
+  .row .card.sb{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .row .card.st{border-color:var(--ink);box-shadow:6px 6px 0 var(--teal)}
+  .row .card .need{margin-top:12px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+  .flow .card{position:relative;min-height:200px}
+  .flow .card:not(:last-child)::after{content:'\2192';position:absolute;right:-28px;top:20px;font:500 20px var(--mono);color:var(--blue)}
+  .ph{position:absolute;left:72px;right:72px;top:520px;height:84px;border:1px dashed var(--slate);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey-l);z-index:2}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · Platform">
+<div class="z">
+  <div class="eyebrow in1">Platform · What is Elastic and why this stack</div>
+  <h1 class="in2">One platform. <span class="b">One data plane.</span></h1>
+  <p class="sub in3">Elasticsearch and the Elastic Stack sit underneath Security, Observability, and Search.</p>
+</div>
+<div class="row n4 flow in4"><div class="card"><div class="tag">Collect</div><h3>Elastic Agent and Fleet</h3><p>One agent for logs, metrics, endpoint, and cloud. Hundreds of integrations.</p></div><div class="card sb"><div class="tag">Store and search</div><h3>Elasticsearch</h3><p>Distributed search, analytics, ES|QL, machine learning, and vector search in one engine.</p></div><div class="card"><div class="tag">Explore</div><h3>Kibana</h3><p>Dashboards, investigation, case management, and the agent chat experience.</p></div><div class="card st"><div class="tag">Solutions</div><h3>Security, Observability, Search</h3><p>Same data plane, same skills, same retention. One platform to govern.</p></div></div><div class="ph in5">Visual to build: isometric stack: Elasticsearch as the blue base block, Agent feeding in, solutions on top. Reuse EW.iso geometry from reference/platform.html.</div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>

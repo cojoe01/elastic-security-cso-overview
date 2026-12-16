@@ -1,0 +1,29 @@
+/* Uncovering AlertZero: shared components on top of eweb.css + az.css. */
+#wires{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:2;overflow:visible;pointer-events:none}
+#wires text{font:600 9.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;fill:var(--grey)}
+.nd{position:absolute;z-index:3;background:#fff;border:1px solid rgba(29,30,36,.4);padding:7px 10px;font:600 12.5px/1.2 var(--sans);letter-spacing:-.2px}
+.nd small{display:block;font:400 9.5px/1.35 var(--mono);color:var(--grey);letter-spacing:.02em;margin-top:3px}
+.nd .k{display:block;font:600 8.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--grey-l);margin-bottom:3px}
+.nd.ai{border:1.5px solid var(--pink);box-shadow:4px 4px 0 var(--pink)}
+.nd.gt{border:1px solid var(--ink);background:#FFF8DB;box-shadow:4px 4px 0 var(--yellow)}
+.nd.st{border:1px dashed var(--ink);background:var(--bg)}
+.nd.ac{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nd.ac small{color:rgba(255,255,255,.65)}
+.nd.hot{outline:2px solid var(--blue);outline-offset:3px}
+.key{position:absolute;right:72px;top:60px;display:flex;gap:14px;font:500 9.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--char);z-index:4}
+.key span{display:flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:15px;height:10px;background:#fff;border:1px solid rgba(29,30,36,.4)}
+.key i.ai{border:1.5px solid var(--pink);box-shadow:2px 2px 0 var(--pink)}
+.key i.gt{background:#FFF8DB;border-color:var(--ink);box-shadow:2px 2px 0 var(--yellow)}
+.key i.st{border-style:dashed;background:var(--bg)}
+.key i.ac{background:var(--ink)}
+.side{position:absolute;z-index:3}
+.side .kick{margin-bottom:6px}
+.side h3{font:600 22px/1.2 var(--sans);letter-spacing:-.5px}
+.side p{font-size:14px;line-height:1.5;color:var(--grey);margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:5px;font:600 9.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--line);background:#fff;color:var(--char);white-space:nowrap}
+.pill.e{border-color:#02BCB7;color:#027A76;background:#E6FBF7}
+.pill.bl{border-color:var(--blue);color:var(--blue);background:#EEF4FF}
+.pill.f{border-color:var(--pink);color:#C2286F;background:#FDECF4}
+.pill.ink{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lock{display:inline-block;width:11px;height:12px;vertical-align:-1px}

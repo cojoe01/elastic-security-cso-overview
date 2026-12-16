@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Native, bring your own, or both</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:960px;margin-top:14px}
+  .row{position:absolute;left:72px;right:72px;top:238px;display:grid;gap:22px;z-index:2}
+  .row.n3{grid-template-columns:repeat(3,1fr)}
+  .row.n4{grid-template-columns:repeat(4,1fr)}
+  .row.n5{grid-template-columns:repeat(5,1fr);gap:34px}
+  .row .card{min-height:236px;padding:20px 22px}
+  .row .card .tag{color:var(--blue);margin-bottom:10px}
+  .row .card h3{font-size:21px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+  .row .card p{font-size:14.5px;line-height:1.5;color:var(--char)}
+  .row .card p+p{margin-top:8px}
+  .row .card.sb{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .row .card.st{border-color:var(--ink);box-shadow:6px 6px 0 var(--teal)}
+  .row .card .need{margin-top:12px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+  .flow .card{position:relative;min-height:200px}
+  .flow .card:not(:last-child)::after{content:'\2192';position:absolute;right:-28px;top:20px;font:500 20px var(--mono);color:var(--blue)}
+  .ph{position:absolute;left:72px;right:72px;top:520px;height:84px;border:1px dashed var(--slate);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey-l);z-index:2}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · XDR">
+<div class="z">
+  <div class="eyebrow in1">XDR · Endpoint choice</div>
+  <h1 class="in2">Your endpoint. <span class="b">Native, BYO, or both.</span></h1>
+  <p class="sub in3">Use Elastic Defend, keep CrowdStrike, SentinelOne, or Microsoft Defender, or run both for wider visibility.</p>
+</div>
+<div class="row n3 in4"><div class="card sb"><div class="tag">Native</div><h3>Elastic Defend</h3><p>Prevention, full endpoint telemetry, and response from one agent and one license.</p></div><div class="card"><div class="tag">Bring your own</div><h3>CrowdStrike, SentinelOne, Defender</h3><p>Ingest their alerts and act from Elastic Security: isolate, release, run scripts, and more (varies by vendor).</p><p>Full telemetry from CrowdStrike or SentinelOne needs FDR or Cloud Funnel on top.</p></div><div class="card st"><div class="tag">Both</div><h3>Layered visibility</h3><p>Elastic Defend alongside your current EDR: more telemetry, one place to hunt, a cheaper path to XDR-grade coverage.</p></div></div><div class="ph in5">Visual to build: three-way selector graphic. Verify the FDR and Cloud Funnel packaging claim before presenting. Blue shadow for native, teal for both. Add vendor logos as SVG (CrowdStrike, SentinelOne, Microsoft) only with Joe's approval.</div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The agentic SOC</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:960px;margin-top:14px}
+  .row{position:absolute;left:72px;right:72px;top:238px;display:grid;gap:22px;z-index:2}
+  .row.n3{grid-template-columns:repeat(3,1fr)}
+  .row.n4{grid-template-columns:repeat(4,1fr)}
+  .row.n5{grid-template-columns:repeat(5,1fr);gap:34px}
+  .row .card{min-height:236px;padding:20px 22px}
+  .row .card .tag{color:var(--blue);margin-bottom:10px}
+  .row .card h3{font-size:21px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+  .row .card p{font-size:14.5px;line-height:1.5;color:var(--char)}
+  .row .card p+p{margin-top:8px}
+  .row .card.sb{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .row .card.st{border-color:var(--ink);box-shadow:6px 6px 0 var(--teal)}
+  .row .card .need{margin-top:12px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+  .flow .card{position:relative;min-height:200px}
+  .flow .card:not(:last-child)::after{content:'\2192';position:absolute;right:-28px;top:20px;font:500 20px var(--mono);color:var(--blue)}
+  .ph{position:absolute;left:72px;right:72px;top:520px;height:84px;border:1px dashed var(--slate);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey-l);z-index:2}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · Agentic SOC">
+<div class="z">
+  <div class="eyebrow in1">Agentic SOC · Agent Builder</div>
+  <h1 class="in2">An agentic SOC. <span class="b">Analysts decide.</span></h1>
+  <p class="sub in3">AI that works your alert queue, on your data, with the model of your choice.</p>
+</div>
+<div class="row n3 in4"><div class="card"><div class="tag">Triage</div><h3>Attack Discovery</h3><p>LLMs group related alerts into attacks, map them to MITRE ATT&amp;CK, and suggest likely threat actors. Schedule it and notify Slack, Teams, PagerDuty, or email.</p></div><div class="card sb"><div class="tag">Build</div><h3>Elastic Agent Builder</h3><p>Custom agents with their own tools and skills, grounded in your Elasticsearch data. Reachable over MCP and A2A so other tools can use them.</p></div><div class="card"><div class="tag">Augment</div><h3>AI SOC Engine (EASE)</h3><p>A Serverless project that adds AI triage to the SIEM and EDR you already run. Currently in preview.</p></div></div><div class="ph in5">Visual to build: analyst day demo storyboard: alert queue in, attacks out. Model choice callout: Elastic-managed, OpenAI, Amazon Bedrock, Azure OpenAI, Google Vertex AI. Joe to add Agent Builder demo detail.</div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>

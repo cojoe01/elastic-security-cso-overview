@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SIEM differentiators</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:960px;margin-top:14px}
+  .row{position:absolute;left:72px;right:72px;top:238px;display:grid;gap:22px;z-index:2}
+  .row.n3{grid-template-columns:repeat(3,1fr)}
+  .row.n4{grid-template-columns:repeat(4,1fr)}
+  .row.n5{grid-template-columns:repeat(5,1fr);gap:34px}
+  .row .card{min-height:236px;padding:20px 22px}
+  .row .card .tag{color:var(--blue);margin-bottom:10px}
+  .row .card h3{font-size:21px;font-weight:600;letter-spacing:-.5px;line-height:1.2;margin-bottom:10px}
+  .row .card p{font-size:14.5px;line-height:1.5;color:var(--char)}
+  .row .card p+p{margin-top:8px}
+  .row .card.sb{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
+  .row .card.st{border-color:var(--ink);box-shadow:6px 6px 0 var(--teal)}
+  .row .card .need{margin-top:12px;font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+  .flow .card{position:relative;min-height:200px}
+  .flow .card:not(:last-child)::after{content:'\2192';position:absolute;right:-28px;top:20px;font:500 20px var(--mono);color:var(--blue)}
+  .ph{position:absolute;left:72px;right:72px;top:520px;height:84px;border:1px dashed var(--slate);display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px;font:500 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey-l);z-index:2}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · SIEM">
+<div class="z">
+  <div class="eyebrow in1">SIEM · Differentiators</div>
+  <h1 class="in2">SIEM differentiators. <span class="b">Built on search.</span></h1>
+  <p class="sub in3">Four reasons a CISO should look past the feature checklist.</p>
+</div>
+<div class="row n4 in4"><div class="card"><div class="tag">01 Speed</div><h3>Hunt across all data</h3><p>Search and ES|QL over everything you retain, not a sampled subset.</p></div><div class="card"><div class="tag">02 Economics</div><h3>Long retention, lower cost</h3><p>Frozen tier and searchable snapshots keep history queryable.</p><div class="need">Need: validated cost comparison</div></div><div class="card"><div class="tag">03 Open content</div><h3>Detections you can read</h3><p>Prebuilt rules and research from Elastic Security Labs, mapped to MITRE ATT&amp;CK.</p></div><div class="card"><div class="tag">04 AI native</div><h3>Migrate and onboard with AI</h3><p>Automatic Migration for Splunk and QRadar content. Automatic Import for sources without an integration.</p></div></div><div class="ph in5">Visual to build: one-line "what a SIEM must do" scorecard with Elastic checks. Joe to rank and sharpen the four differentiators.</div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>
