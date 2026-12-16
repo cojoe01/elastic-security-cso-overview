@@ -14,6 +14,11 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.3.1 (2026-12-16)
+
+Changed
+- Published to GitHub as a public repo (`cojoe01/elastic-security-cso-overview`) with the `fslides` topic. Config gained `repo` and `gateway`; package.json scripts and devDependency set for hosting.
+
 ## 0.3.0 (2026-12-16)
 
 Changed

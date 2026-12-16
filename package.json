@@ -1,12 +1,13 @@
 {
   "name": "elastic-security-cso-overview",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "private": true,
   "scripts": {
     "serve": "fslides serve",
+    "build": "fslides build _site",
     "pdf": "fslides pdf"
   },
   "devDependencies": {
-    "fuck-slides": "*"
+    "fslides": "^0.7.1"
   }
 }

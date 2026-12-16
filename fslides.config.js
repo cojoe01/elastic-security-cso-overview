@@ -2,6 +2,8 @@ module.exports = {
   style: 'elastic-web',
   name: 'elastic-security-cso-overview',
   title: 'Elastic Security CSO Overview',
+  repo: 'cojoe01/elastic-security-cso-overview',
+  gateway: 'https://api.fslides.dev',
 
   // Slide filenames in order, relative to the slides/ directory
   slides: [
