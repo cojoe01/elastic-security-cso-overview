@@ -6,8 +6,8 @@ module.exports = {
   // Slide filenames in order, relative to the slides/ directory
   slides: [
     'cover.html',
-    'data-is-the-problem.html',
     'who-is-elastic.html',
+    'data-is-the-problem.html',
     'speed-scale-architecture.html',
     'your-ai-your-ingest.html',
     'xdr-your-endpoint.html',
@@ -20,8 +20,8 @@ module.exports = {
   // Human-readable labels for the overview panel (must match slides array length)
   labels: [
     'Cover',
-    'Security is a data problem',
     'Who is Elastic',
+    'Security is a data problem',
     'Speed, scale, flexibility',
     'Your AI, your ingest, your call',
     'XDR: your endpoint, ours, or both',

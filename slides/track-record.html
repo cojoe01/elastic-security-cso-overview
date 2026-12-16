@@ -10,60 +10,65 @@
   .leg{position:absolute;right:72px;top:62px;display:flex;gap:18px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);z-index:2}
   .leg i{display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--blue)}
   .leg .a i{background:var(--teal)} .leg .i i{background:var(--pink)}
-  .axis{position:absolute;left:72px;right:72px;top:400px;height:34px;background:var(--blue);z-index:1}
-  .axis::after{content:'';position:absolute;right:-18px;top:-9px;border:26px solid transparent;border-left:20px solid var(--blue);border-right:0;border-top-width:26px;border-bottom-width:26px;top:-9px}
-  .t{position:absolute;width:168px;margin-left:-84px;text-align:center;z-index:2}
+  .axis{position:absolute;left:72px;right:72px;top:392px;height:34px;background:var(--blue);z-index:1}
+  .axis::after{content:'';position:absolute;right:-20px;top:-9px;border-top:26px solid transparent;border-bottom:26px solid transparent;border-left:20px solid var(--blue)}
+  .t{position:absolute;width:176px;margin-left:-88px;text-align:center;z-index:2}
   .t .y{position:absolute;left:50%;margin-left:-30px;width:60px;top:0;font:600 13px/34px var(--mono);color:#fff;text-align:center}
-  .t.up .stem{position:absolute;left:50%;width:1px;background:var(--slate);bottom:34px;height:12px}
+  .t .stem{position:absolute;left:50%;width:1px;background:var(--slate)}
+  .t.up .stem{bottom:34px;height:10px}
+  .t.dn .stem{top:34px;height:10px}
   .t .items{position:absolute;left:0;right:0}
-  .t.up .items{bottom:48px}
-  .t.dn .items{top:50px}
-  .t.dn .stem{position:absolute;left:50%;width:1px;background:var(--slate);top:34px;height:14px}
-  .it{font-size:13px;line-height:1.3;font-weight:500;color:var(--ink);margin:0 0 9px;padding-top:7px;position:relative}
+  .t.up .items{bottom:44px}
+  .t.dn .items{top:46px}
+  .it{font-size:13.5px;line-height:1.3;font-weight:500;color:var(--ink);padding-top:12px;margin-bottom:10px;position:relative}
   .it::before{content:'';position:absolute;left:50%;margin-left:-4px;top:0;width:8px;height:8px;background:var(--blue)}
   .it.a::before{background:var(--teal)} .it.i::before{background:var(--pink)}
-  .t.dn .it{margin:0 0 9px}
+  .era{position:absolute;top:600px;height:26px;z-index:1;font:600 10.5px/26px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-align:center;border-top:2px solid var(--c)}
 </style>
 </head>
 <body data-foot="Elastic Security CSO Overview · Timeline">
 <div class="z">
   <div class="eyebrow in1">Timeline · Track record</div>
   <h1 class="in2">Track record of innovation. <span class="b">2010 to today.</span></h1>
-  <p class="sub in3">Search, then SIEM, then endpoint, then AI: each step built on the same data plane.</p>
+  <p class="sub in3">Search, then security, then agents: each step built on the same data plane.</p>
 </div>
-<div class="leg in3"><span><i></i>Product</span><span class="a"><i></i>Acquisition</span><span class="i"><i></i>AI</span></div>
+<div class="leg in3"><span><i></i>Product</span><span class="a"><i></i>Acquisition</span><span class="i"><i></i>AI and agents</span></div>
 <div class="axis in4"></div>
 <div id="tl"></div>
 <script src="style/eweb.js"></script>
 <script src="/js/fuckslides.js"></script>
 <script>
 (function(){
-  // [year, lane, [ [text, kind] ]]  kind: '' product, a acquisition, i AI
+  // [year, lane, [[text, kind]]]  kind: '' product, a acquisition, i AI and agents
   const T = [
     [2010, 'up', [['Elasticsearch is born','']]],
     [2012, 'dn', [['ELK Stack is formed','']]],
-    [2015, 'up', [['Found: Elasticsearch as a service','a']]],
+    [2015, 'up', [['Found: Elastic Cloud','a']]],
     [2016, 'dn', [['Prelert: machine learning','a']]],
-    [2018, 'up', [['Anomaly detection and forecasting','']]],
-    [2019, 'dn', [['SIEM is GA',''],['Endgame: endpoint protection','a']]],
-    [2020, 'up', [['Elastic Security unified',''],['Searchable snapshots','']]],
-    [2021, 'dn', [['Elastic Agent and Elastic Defend','']]],
-    [2022, 'up', [['build.security and Cmd join','a'],['XDR and Cloud Security','']]],
-    [2023, 'dn', [['ES|QL',''],['AI Assistant','i']]],
-    [2024, 'up', [['Attack Discovery','i'],['Search AI Lake and Serverless','']]],
-    [2025, 'dn', [['Keep joins, becomes Workflows','a'],['Automatic Migration','i']]],
-    [2026, 'up', [['Agent Builder GA','i'],['Workflows GA','i']]],
+    [2019, 'up', [['SIEM is GA',''],['Endgame: endpoint','a']]],
+    [2020, 'dn', [['Elastic Security unified',''],['Searchable snapshots','']]],
+    [2021, 'up', [['Elastic Agent and Elastic Defend','']]],
+    [2022, 'dn', [['build.security and Cmd','a'],['XDR and Cloud Security','']]],
+    [2023, 'up', [['ES|QL and ECS donated to OpenTelemetry',''],['AI Assistant','i']]],
+    [2024, 'dn', [['Search AI Lake and Serverless',''],['Attack Discovery','i']]],
+    [2025, 'up', [['Keep joins, becomes Workflows','a'],['Automatic Migration','i']]],
+    [2026, 'dn', [['Agent Builder and Workflows GA','i'],['AlertZero: agentic SOC','i']]],
   ];
-  const L = 72 + 70, R = 1280 - 72 - 80, root = document.getElementById('tl');
-  const y0 = 2010, y1 = 2026;
+  const L = 72 + 62, R = 1280 - 72 - 70, root = document.getElementById('tl');
+  const xs = T.map((_, k) => L + (R - L) * k / (T.length - 1));
   T.forEach(([yr, lane, items], k) => {
-    const x = L + (R - L) * k / (T.length - 1);
     const d = document.createElement('div');
     d.className = 't ' + lane + ' in' + Math.min(6, 4 + Math.floor(k / 5));
-    d.style.left = x + 'px'; d.style.top = '400px'; d.style.height = '34px';
+    d.style.left = xs[k] + 'px'; d.style.top = '392px'; d.style.height = '34px';
     d.innerHTML = '<div class="y">' + yr + '</div><div class="stem"></div><div class="items">' +
       items.map(([t, c]) => '<div class="it ' + c + '">' + t + '</div>').join('') + '</div>';
     root.appendChild(d);
+  });
+  // era bands under the axis
+  const eras = [['Search', 0, 3, '#0B64DD'], ['Security', 4, 7, '#02BCB7'], ['AI and agents', 8, 11, '#F04E98']];
+  eras.forEach(([n, a, b, c]) => {
+    const e = document.createElement('div'); e.className = 'era in6'; e.style.setProperty('--c', c);
+    e.style.left = (xs[a] - 40) + 'px'; e.style.width = (xs[b] - xs[a] + 80) + 'px'; e.textContent = n; root.appendChild(e);
   });
 })();
 </script>

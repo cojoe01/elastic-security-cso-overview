@@ -14,6 +14,18 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.3.0 (2026-12-16)
+
+Changed
+- Who is Elastic is now slide 2. Rebuilt around security through scrutiny (open source, public detection content) and high-stakes customers: Air Force, Lawrence Livermore, SNC, Smart DCC, Texas A&M System, a US city government, Siemens, Chainguard. Public and private mixed, weighted to nation-state and critical-infrastructure targets.
+- Platform slide is now slide 3. New subhead (our cloud, your cloud, on-prem), Applications and Metrics added to sources, flowing-data animation restored. Center box is now "The data plane: Elasticsearch" with Search AI Lake as its decoupled storage layer.
+- SIEM differentiators: "Keep your ingest" removed. Ingest card is now hundreds of integrations or AI ingest into the ECS schema. Fourth card is transparent agentic SOC with adjustable autonomy.
+- Timeline cleaned up: era bands (Search, Security, AI and agents), at most two items per year, ECS donation and AlertZero added.
+- Agentic slide aligned to AlertZero (four Watches, autonomy per Worker, technical preview).
+
+Removed
+- The unverified ESG total cost of ownership study claim was left out.
+
 ## 0.2.0 (2026-12-16)
 
 Changed
