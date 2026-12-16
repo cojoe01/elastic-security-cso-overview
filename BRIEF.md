@@ -1,6 +1,6 @@
 # Elastic Security CSO Overview
 
-Current version: 0.3.0 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
+Current version: 0.3.1 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
 
 ## Audience and occasion
 CSO / CISO and their leadership team, including government and regulated-industry buyers. A technical overview pitch of Elastic and Elastic Security.
@@ -38,4 +38,4 @@ Revision 3 comments (summary): swap slides 2 and 3; platform subhead on extremel
 - The statement that CrowdStrike and SentinelOne full telemetry typically needs FDR or Cloud Funnel is as given in the original brief.
 
 ## Status
-Local only, not published. One local git repo, no remote.
+Published, public. Repo: https://github.com/cojoe01/elastic-security-cso-overview. Live: https://cojoe01.fslides.dev/elastic-security-cso-overview/ (topic `fslides`). Later commits stay local until a push is requested.
