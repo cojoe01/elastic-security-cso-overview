@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fast where it counts, cheap where it rests</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:1000px;margin-top:12px}
+  .abs{position:absolute;z-index:2}
+  .cap{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+  .tier{position:absolute;left:132px;width:440px;height:50px;border:1px solid var(--blue);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:2}
+  .tier b{font-size:15px;font-weight:600}
+  .tier span{font:400 11px var(--mono);color:var(--grey);text-align:right}
+  .tier.hot{background:var(--blue);border-color:var(--blue);color:#fff}
+  .tier.hot span{color:#DCE8FB}
+  .tier.opt{border-style:dashed;background:#EAF2FF}
+  .tier.frz{background:var(--slate-l);border-color:var(--ink)}
+  .q{position:absolute;left:96px;top:236px;width:2px;height:244px;background:var(--pink);z-index:3}
+  .q::after{content:'';position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:9px solid var(--pink);border-bottom:0}
+  .ql{position:absolute;left:74px;top:292px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pink);white-space:nowrap;z-index:3}
+  .dot{position:absolute;left:92px;width:10px;height:10px;background:var(--pink);z-index:4}
+  .kib{left:790px;top:230px;width:300px;height:42px;border:1px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--blue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;z-index:3}
+  .cl{position:absolute;top:340px;width:170px;height:112px;border:1px solid var(--ink);background:#fff;padding:9px 11px;z-index:3}
+  .cl .tag{font-size:10.5px;margin-bottom:7px}
+  .cl div.m{height:22px;margin-bottom:5px;font:500 10px/22px var(--mono);padding:0 8px;letter-spacing:.04em;text-transform:uppercase}
+  .cl .h{background:var(--blue);color:#fff}
+  .cl .f{background:var(--slate-l);color:var(--char)}
+  .three{left:72px;right:72px;top:526px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .three .card{padding:12px 18px;height:96px}
+  .three h4{font-size:15px;font-weight:600;letter-spacing:-.3px;margin:5px 0 3px}
+  .three p{font-size:12.5px;line-height:1.4;color:var(--char)}
+  svg.ln{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+  .lbl{font:600 10px var(--mono);letter-spacing:.08em;fill:var(--blue);text-transform:uppercase}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+  .dot{animation:pulse 2.4s ease-in-out 2s infinite}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · Platform">
+<div class="z">
+  <div class="eyebrow in1">Platform · Speed, scale, flexibility</div>
+  <h1 class="in2">Fast where it counts. <span class="b">Cheap where it rests.</span></h1>
+  <p class="sub in3">Hot to frozen in one cluster, one query across every tier, and one pane of glass across every region.</p>
+</div>
+
+<div class="abs cap in4" style="left:132px;top:206px">One cluster · four tiers · one query</div>
+<div class="q in4"></div>
+<div class="ql in4">ONE ES|QL QUERY</div>
+<div class="tier hot in4" style="top:236px"><b>Hot</b><span>Newest data<br>Fastest storage</span></div>
+<div class="tier opt in5" style="top:296px"><b>Warm · optional</b><span>Older data<br>Queried less often</span></div>
+<div class="tier opt in5" style="top:356px"><b>Cold · optional</b><span>Searchable snapshots<br>Lower cost</span></div>
+<div class="tier frz in5" style="top:416px"><b>Frozen</b><span>Searchable snapshots<br>on object storage</span></div>
+<div class="dot in5" style="top:256px"></div><div class="dot in5" style="top:316px"></div><div class="dot in5" style="top:376px"></div><div class="dot in5" style="top:436px"></div>
+<div class="abs in5" style="left:132px;top:482px;width:440px;font-size:13px;color:var(--char)">One query, every tier. Use only the tiers you need.</div>
+
+<div class="abs cap in4" style="left:640px;top:206px">Distributed in the US or around the globe</div>
+<div class="abs kib in4">Kibana · one pane of glass for analysts</div>
+<svg class="ln in5" width="1280" height="720" viewBox="0 0 1280 720">
+  <g stroke="#0B64DD" stroke-width="1.5" fill="none" stroke-dasharray="4 4">
+    <path d="M 940 272 V 306 H 725 V 340"/>
+    <path d="M 940 272 V 340"/>
+    <path d="M 940 272 V 306 H 1123 V 340"/>
+  </g>
+  <text class="lbl" x="950" y="298">Cross-cluster search</text>
+</svg>
+<div class="cl in5" style="left:640px"><div class="tag">Region A</div><div class="m h">Hot</div><div class="m f">Frozen</div></div>
+<div class="cl in5" style="left:839px"><div class="tag">Region B</div><div class="m h">Hot</div><div class="m f">Frozen</div></div>
+<div class="cl in5" style="left:1038px"><div class="tag">Region C</div><div class="m h">Hot</div><div class="m f">Frozen</div></div>
+<div class="abs in5" style="left:640px;top:462px;width:568px;font-size:13px;color:var(--char)">Data stays in its region. The query reaches all of it, so a global team sees one picture.</div>
+
+<div class="abs three in6">
+  <div class="card"><div class="tag">Performance and cost</div><h4>Hot for speed, frozen for retention</h4><p>Long retention stays searchable on object storage.</p></div>
+  <div class="card"><div class="tag">Open schema</div><h4>ECS meets OpenTelemetry</h4><p>ECS was donated to OpenTelemetry and is converging with its semantic conventions.</p></div>
+  <div class="card"><div class="tag">Open standards</div><h4>Interoperable by design</h4><p>OpenTelemetry ingest and open APIs plug into your tools.</p></div>
+</div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Security is a data problem</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  body{background:#F5F7FA}
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:1000px;margin-top:12px}
+  .col{position:absolute;z-index:2}
+  .cap{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey);margin-bottom:10px}
+  .src{height:42px;background:#fff;border:1px solid var(--line);border-left-width:4px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:500;margin-bottom:8px}
+  .top{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;left:268px;top:208px;width:712px}
+  .top div{height:44px;background:#fff;border:2px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:600}
+  .top small{font:400 10.5px var(--mono);color:var(--grey);text-transform:none;letter-spacing:0}
+  .main{left:268px;top:262px;width:712px;height:150px;background:#fff;border:1px solid var(--ink);box-shadow:6px 6px 0 var(--blue);padding:14px 16px}
+  .main h3{text-align:center;font-size:16px;font-weight:600;margin-bottom:10px}
+  .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+  .tiles div{height:58px;background:#F5F7FA;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:500;text-align:center;padding:0 4px}
+  .tiles div.on{background:#DCE8FB;border-color:var(--blue);color:var(--blue)}
+  .lake{margin:10px auto 0;width:300px;height:30px;background:#DCE8FB;border:1px solid var(--blue);display:flex;align-items:center;justify-content:center;font:600 11px var(--mono);letter-spacing:.1em;color:var(--blue)}
+  .dep{left:268px;top:426px;width:712px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dep div{background:#fff;border:1px solid var(--line);height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+  .dep small{font:400 11px var(--mono);color:var(--grey);margin-top:2px}
+  .out{left:1010px;top:226px;width:198px}
+  .out>div{height:46px;background:#DCE8FB;border-right:4px solid var(--blue);display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
+  .arr{position:absolute;z-index:3;font:500 20px var(--mono);color:var(--blue)}
+  .three{left:72px;right:72px;top:526px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .three .card{padding:14px 20px;background:#fff}
+  .three h4{font-size:16px;font-weight:600;letter-spacing:-.3px;margin:6px 0 4px}
+  .three p{font-size:13.5px;line-height:1.45;color:var(--grey)}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · Context">
+<div class="z">
+  <div class="eyebrow in1">Context · The CISO problem</div>
+  <h1 class="in2">Security is a data problem. <span class="b">One engine.</span></h1>
+  <p class="sub in3">Volume, tool sprawl, and speed are the pressures. The answer is layers of one engine, not five products.</p>
+</div>
+
+<div class="col in4" style="left:72px;top:208px;width:170px">
+  <div class="cap">Any data source</div>
+  <div class="src" style="border-left-color:var(--teal)">Endpoints</div>
+  <div class="src" style="border-left-color:var(--blue)">Cloud</div>
+  <div class="src" style="border-left-color:var(--pink)">Identity</div>
+  <div class="src" style="border-left-color:var(--yellow)">Network</div>
+  <div class="src" style="border-left-color:var(--orange)">Third-party tools</div>
+</div>
+<div class="arr in4" style="left:243px;top:300px">→</div>
+
+<div class="col top in4">
+  <div style="--c:var(--yellow)">Elasticsearch<small>Build your own</small></div>
+  <div style="--c:var(--pink)">Observability<small>Out of the box</small></div>
+  <div style="--c:var(--orange)">Security<small>Out of the box</small></div>
+</div>
+<div class="col main in4">
+  <h3>The Elastic Search AI Platform</h3>
+  <div class="tiles">
+    <div>Ingest</div><div>Process</div><div class="on">Store</div><div class="on">Search</div><div class="on">AI &amp; ML</div><div>Automate</div>
+  </div>
+  <div class="lake">SEARCH AI LAKE</div>
+</div>
+<div class="col dep in5">
+  <div>Self-managed<small>Your infrastructure</small></div>
+  <div>Elastic Cloud<small>AWS, Azure, Google Cloud</small></div>
+  <div>Serverless<small>No cluster to run</small></div>
+</div>
+
+<div class="arr in4" style="left:984px;top:300px">→</div>
+<div class="col out in4">
+  <span class="cap" style="display:block">Outcomes</span>
+  <div>Detections</div>
+  <div>Investigations</div>
+  <div>Response</div>
+  <div>Workflows</div>
+</div>
+
+<div class="col three in5">
+  <div class="card"><div class="tag">Volume</div><h4>Store it all, search it all</h4><p>Tiered storage keeps long retention searchable.</p></div>
+  <div class="card"><div class="tag">Sprawl</div><h4>One data layer</h4><p>Security, Observability, and Search share the same engine.</p></div>
+  <div class="card"><div class="tag">Speed</div><h4>Ingest to action</h4><p>Detect, investigate, and respond on the data where it lands.</p></div>
+</div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>

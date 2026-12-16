@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>XDR with your endpoint, ours, or both</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:1040px;margin-top:12px}
+  .abs{position:absolute;z-index:2}
+  .lane{left:72px;width:440px;height:102px;background:#fff;border:1px solid var(--line);padding:13px 18px}
+  .lane h3{font-size:18px;font-weight:600;letter-spacing:-.4px;margin:5px 0 3px}
+  .lane p{font-size:13px;line-height:1.4;color:var(--char)}
+  .lane .tag{color:var(--blue)}
+  .lane.nat{border-color:var(--ink);box-shadow:5px 5px 0 var(--blue)}
+  .lane.both{border-color:var(--ink);box-shadow:5px 5px 0 var(--teal)}
+  .lane.both .tag{color:#02857F}
+  .wire{left:520px;width:200px;height:102px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .wire b{font:500 24px/1 var(--mono);color:var(--blue)}
+  .wire span{font:600 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);margin-top:6px;line-height:1.4}
+  .es{left:728px;top:228px;width:480px;height:326px;background:#fff;border:1px solid var(--ink);box-shadow:8px 8px 0 var(--blue);padding:18px 22px}
+  .es h2{font-size:24px;font-weight:600;letter-spacing:-.7px;margin:6px 0 12px}
+  .es ul{list-style:none}
+  .es li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:var(--char);padding:9px 0;border-top:1px solid var(--line)}
+  .es li::before{content:'';flex:none;width:7px;height:7px;background:var(--blue);margin-top:7px}
+  .cost{left:72px;right:72px;top:572px;height:52px;background:#EAF2FF;border-left:4px solid var(--blue);display:flex;align-items:center;padding:0 22px;font-size:14px;line-height:1.45;color:var(--ink)}
+  .cost b{font-weight:600;margin-right:6px}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · XDR">
+<div class="z">
+  <div class="eyebrow in1">XDR · Endpoint choice</div>
+  <h1 class="in2">Your endpoint. <span class="b">Ours, theirs, or both.</span></h1>
+  <p class="sub in3">SIEM plus endpoint is XDR. Get it with the endpoint tool you own, with Elastic Defend, or with both.</p>
+</div>
+
+<div class="abs lane in4" style="top:228px"><div class="tag">Connect</div><h3>CrowdStrike, SentinelOne, Defender</h3><p>Keep your EDR. Connectors bring in its alerts and let analysts act on it from Elastic.</p></div>
+<div class="abs wire in4" style="top:228px"><b>⇄</b><span>Alerts in<br>Response actions out</span></div>
+
+<div class="abs lane nat in5" style="top:340px"><div class="tag">Native</div><h3>Elastic Defend</h3><p>Prevention for malware, ransomware, and memory threats, plus full telemetry on the Elastic Agent.</p></div>
+<div class="abs wire in5" style="top:340px"><b>→</b><span>Prevention<br>Full telemetry</span></div>
+
+<div class="abs lane both in5" style="top:452px"><div class="tag">Both</div><h3>Layered endpoint coverage</h3><p>All endpoint telemetry, or a second opinion. Cohabitate on critical infrastructure.</p></div>
+<div class="abs wire in5" style="top:452px"><b>⇉</b><span>Two sensors<br>One hunt</span></div>
+
+<div class="abs es in4">
+  <div class="tag">SIEM + XDR · one console</div>
+  <h2>Elastic Security</h2>
+  <ul>
+    <li>Detections across endpoint, cloud, identity, and network data</li>
+    <li>Response console: isolate and release hosts, run scripts, and more, depending on the vendor</li>
+    <li>Attack Discovery groups alerts into attacks mapped to MITRE ATT&amp;CK</li>
+    <li>Agents and Workflows act across native and third-party endpoints</li>
+  </ul>
+</div>
+
+<div class="abs cost in6"><div><b>Why it matters:</b>With CrowdStrike or SentinelOne, full endpoint telemetry typically means paying for Falcon Data Replicator or Cloud Funnel on top of the endpoint license. Elastic Defend sends it natively.</div></div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>
