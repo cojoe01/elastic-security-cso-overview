@@ -14,14 +14,17 @@
   .top{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;left:268px;top:206px;width:712px}
   .top div{height:44px;background:#fff;border:2px solid var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:600}
   .top small{font:400 10.5px var(--mono);color:var(--grey)}
-  .main{left:268px;top:262px;width:712px;height:206px;background:#fff;border:1px solid var(--ink);box-shadow:6px 6px 0 var(--blue);padding:14px 16px}
+  .main{left:268px;top:262px;width:712px;height:224px;background:#fff;border:1px solid var(--ink);box-shadow:6px 6px 0 var(--blue);padding:14px 16px}
   .main h3{text-align:center;font-size:16px;font-weight:600;margin-bottom:12px}
   .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
   .tiles div{height:76px;background:#F5F7FA;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;text-align:center;padding:0 4px;color:var(--ink)}
-  .track{position:relative;height:2px;background:var(--line);margin:14px 0 0}
+  .labs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+  .labs div{font:600 10px var(--mono);letter-spacing:.07em;text-transform:uppercase;text-align:center;padding-top:5px;border-top:2px solid var(--blue);color:var(--blue);grid-column:span 3}
+  .labs div.lp{border-top-color:#E0408B;color:#D1337C}
+  .track{position:relative;height:2px;background:var(--line);margin:12px 0 0}
   .track i{position:absolute;top:-2px;width:6px;height:6px;background:var(--blue);left:0;opacity:0}
-  .lake{margin:14px auto 0;width:440px;height:30px;background:#DCE8FB;border:1px solid var(--blue);display:flex;align-items:center;justify-content:center;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
-  .dep{left:268px;top:484px;width:712px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .lake{margin:12px auto 0;width:440px;height:30px;background:#DCE8FB;border:1px solid var(--blue);display:flex;align-items:center;justify-content:center;font:600 10.5px var(--mono);letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+  .dep{left:268px;top:502px;width:712px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .dep div{background:#fff;border:1px solid var(--line);height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:600}
   .dep small{font:400 10.5px var(--mono);color:var(--grey);margin-top:2px}
   .out{left:1010px;top:206px;width:198px}
@@ -32,12 +35,14 @@
   .fd{position:absolute;width:7px;height:7px;background:var(--blue);z-index:4;opacity:0}
   @keyframes run{0%{opacity:0;transform:translateX(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(24px)}}
   @keyframes trk{0%{opacity:0;left:0}10%{opacity:1}90%{opacity:1}100%{opacity:0;left:calc(100% - 6px)}}
-  @keyframes lit{0%,100%{background:#F5F7FA;border-color:var(--line);color:var(--ink)}4%,13%{background:#DCE8FB;border-color:var(--blue);color:var(--blue)}20%{background:#F5F7FA;border-color:var(--line);color:var(--ink)}}
+  @keyframes litA{0%,100%{background:#F5F7FA;border-color:var(--line);color:var(--ink)}5%,16%{background:#DCE8FB;border-color:var(--blue);color:var(--blue)}26%{background:#F5F7FA;border-color:var(--line);color:var(--ink)}}
+  @keyframes litB{0%,100%{background:#F5F7FA;border-color:var(--line);color:var(--ink)}8%,30%{background:#FCE4EF;border-color:#E0408B;color:#D1337C}40%{background:#F5F7FA;border-color:var(--line);color:var(--ink)}}
   .go .fd{animation:run 2.2s ease-in-out infinite}
   .go .track i{animation:trk 2.6s linear infinite}
-  .go .tiles div{animation:lit 7.2s ease-in-out infinite}
-  .go .tiles div:nth-child(1){animation-delay:0s}.go .tiles div:nth-child(2){animation-delay:1s}.go .tiles div:nth-child(3){animation-delay:2s}
-  .go .tiles div:nth-child(4){animation-delay:3s}.go .tiles div:nth-child(5){animation-delay:4s}.go .tiles div:nth-child(6){animation-delay:5s}
+  .go .tiles div:nth-child(-n+3){animation:litA 9s ease-in-out infinite}
+  .go .tiles div:nth-child(1){animation-delay:0s}.go .tiles div:nth-child(2){animation-delay:1.1s}.go .tiles div:nth-child(3){animation-delay:2.2s}
+  .go .tiles div:nth-child(n+4){animation:litB 3.6s ease-in-out infinite}
+  .go .tiles div:nth-child(4){animation-delay:0s}.go .tiles div:nth-child(5){animation-delay:1.2s}.go .tiles div:nth-child(6){animation-delay:2.4s}
 </style>
 </head>
 <body data-foot="Elastic Security CSO Overview · Platform">
@@ -69,6 +74,7 @@
   <div class="tiles">
     <div>Ingest</div><div>Process</div><div>Store</div><div>Search</div><div>AI &amp; ML</div><div>Automate</div>
   </div>
+  <div class="labs"><div>Lands once · ingest, process, store</div><div class="lp">&#8635; Loops · new and existing data</div></div>
   <div class="track"><i></i><i style="animation-delay:.9s"></i><i style="animation-delay:1.7s"></i></div>
   <div class="lake">Search AI Lake · decoupled storage and compute</div>
 </div>

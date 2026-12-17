@@ -5,51 +5,50 @@
 <title>Workflows orchestrate. Agents keep hunting.</title>
 <link rel="stylesheet" href="style/eweb.css">
 <style>
-  h1{font-size:46px;max-width:1136px}
-  .sub{font-size:17px;max-width:1140px;margin-top:12px}
-  .abs{position:absolute;z-index:2}
-  .rows{left:72px;right:72px;top:200px}
-  .row{position:relative;display:flex;align-items:center;gap:26px;height:104px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);padding:0 28px 0 24px}
-  .row .no{flex:none;width:66px;font:500 46px/1 var(--sans);letter-spacing:-2px;color:var(--c)}
-  .row .tx{flex:1;max-width:690px}
-  .row h3{font-size:20px;font-weight:600;letter-spacing:-.5px;margin-bottom:5px}
-  .row p{font-size:13.5px;line-height:1.5;color:var(--char)}
-  .chips{flex:none;display:grid;grid-template-columns:repeat(2,auto);gap:7px;justify-content:end}
-  .chips span{font:600 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--c);color:var(--c);background:#fff;text-align:center;white-space:nowrap}
-  .chips.solid span{background:var(--c);color:#fff}
-  .call{left:72px;right:72px;top:564px;height:66px;background:var(--blue);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:flex;align-items:center;padding:0 34px;font-size:16.5px;line-height:1.5;color:#fff}
-  .call b{color:var(--teal);font-weight:600}
+  h1{font-size:52px;letter-spacing:-1.8px}
+
+  .rows{position:absolute;left:72px;top:166px;width:1136px;display:flex;flex-direction:column;gap:14px;z-index:2}
+  .r{position:relative;height:112px;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;background:#fff;border:1px solid var(--line);opacity:0;animation:slide .6s cubic-bezier(.2,.85,.25,1) both}
+  .r:nth-child(1){--a:var(--blue);animation-delay:.3s} .r:nth-child(2){--a:var(--teal-d);animation-delay:.55s} .r:nth-child(3){--a:var(--pink);animation-delay:.8s}
+  @keyframes slide{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+  .r::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:6px;background:var(--a);transform-origin:top;animation:bar .5s ease both;animation-delay:inherit}
+  @keyframes bar{from{transform:scaleY(0)}to{transform:none}}
+  .n{padding-left:26px;font:600 52px/1 var(--sans);letter-spacing:-2px;color:var(--a)}
+  .t{padding-right:30px}
+  .t h3{font:600 22px var(--sans);letter-spacing:-.7px;color:var(--ink)}
+  .t p{margin-top:7px;font-size:15px;line-height:1.42;color:var(--char)}
+
+  .cl{position:absolute;left:72px;top:556px;width:1128px;height:92px;background:var(--blue);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:flex;align-items:center;padding:0 34px;z-index:2;opacity:0;animation:rise .7s cubic-bezier(.2,.9,.25,1.05) 1.25s both}
+  .cl p{font-size:18px;line-height:1.4;color:#fff}
+  .cl b{color:var(--teal);font-weight:600}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body data-foot="Elastic Security CSO Overview · Agentic SOC">
 <div class="z">
-  <div class="eyebrow in1">Agentic SOC · Elastic Workflows, Agent Builder, and AlertZero</div>
+  <div class="eyebrow in1">Agentic SOC · Workflows, Agent Builder, and AlertZero</div>
   <h1 class="in2">Workflows orchestrate. <span class="b">Agents keep hunting.</span></h1>
-  <p class="sub in3">Native Elastic Workflows run deterministic and agentic steps in one flow. Agents act continuously on hunts and gap remediation.</p>
 </div>
 
-<div class="abs rows in4">
-  <div class="row" style="--c:var(--blue)">
-    <div class="no">01</div>
-    <div class="tx"><h3>Workflows orchestrate the repeatable.</h3><p>Native, deterministic steps for triggers, enrichment, containment, and cases. Same steps, same order, same result, with no model tokens spent on them.</p></div>
-    <div class="chips" style="margin-left:auto"><span>Trigger</span><span>Enrich</span><span>Contain</span><span>Record</span></div>
+<div class="rows">
+  <div class="r">
+    <div class="n">01</div>
+    <div class="t"><h3>Workflows orchestrate the repeatable.</h3><p>Native, deterministic steps for triggers, enrichment, containment, and cases. Same steps, same order, same result, with no model tokens spent on them.</p></div>
   </div>
-  <div class="row" style="--c:var(--pink)">
-    <div class="no">02</div>
-    <div class="tx"><h3>Agents keep hunting.</h3><p>AlertZero agents work continuously on your data. Workflows call agents for judgment, and agents call workflows to act, in the same flow.</p></div>
-    <div class="chips solid" style="margin-left:auto"><span>Hunt</span><span>Close gaps</span><span>Tune rules</span><span>Triage</span></div>
+  <div class="r">
+    <div class="n">02</div>
+    <div class="t"><h3>Agents keep hunting.</h3><p>AlertZero agents work continuously on your data: hunting threats, closing detection coverage gaps, tuning noisy rules, and triaging alerts. Workflows call agents for judgment, and agents call workflows to act.</p></div>
   </div>
-  <div class="row" style="--c:var(--teal);--tc:#02857F">
-    <div class="no" style="color:#02857F">03</div>
-    <div class="tx"><h3>Analysts decide.</h3><p>Every step is visible, high-impact actions wait for approval, and you set each agent's autonomy: manual, assisted, or supervised.</p></div>
-    <div class="chips" style="margin-left:auto;--c:#02857F"><span>Approve</span><span>Autonomy</span></div>
+  <div class="r">
+    <div class="n">03</div>
+    <div class="t"><h3>Analysts decide.</h3><p>Every step is visible, and you approve every consequential action before it runs. You set how much each agent does on its own: manual, assisted, or supervised.</p></div>
   </div>
 </div>
 
-<div class="abs call in5">
-  <div>This is the agentic SOC in Elastic Security: <b>Workflows and agents</b> in one flow, adopted at your pace, with your people in command of every consequential action.</div>
-</div>
+<div class="cl"><p>This is the <b>agentic SOC</b> in Elastic Security: workflows and agents in one flow, adopted at your pace, with your people in command of every consequential action, wherever your data lives.</p></div>
+
 <script src="style/eweb.js"></script>
 <script src="/js/fuckslides.js"></script>
+<script>EW.dots({x: 1060, y: 16, w: 190, h: 140, gap: 9, r: .9, seed: 87, blobs: 2, thr: .45});</script>
 </body>
 </html>

@@ -14,6 +14,13 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.8.0 (2026-12-16)
+
+Changed
+- Platform slide: ingest, process, and store light once in order (blue, "Lands once"). Search, AI and ML, and automate loop continuously in a different color (pink, "Loops: new and existing data").
+- Timeline: BBQ removed, DiskBBQ kept. AI Assistant and Automatic Migration highlighted.
+- Agentic slide: rebuilt from alert-zero-pitch-template slide 11 (key takeaways) with its exact layout, animation, and callout, using the Workflows and agents title and new words. The chip version is gone.
+
 ## 0.7.0 (2026-12-16)
 
 Changed
