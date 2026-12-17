@@ -14,6 +14,19 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.6.0 (2026-12-16)
+
+Added
+- Timeline: Jina AI acquisition (2025), ELSER and ESRE (2023), BBQ and DiskBBQ vector search (2025). Now five era columns.
+
+Changed
+- Timeline headline: "Security is not new here. It does more now." The "16 years" wording is gone.
+- Slide order: security is a data problem is slide 2, land it, age it, keep it in region is slide 3, then customers, timeline, XDR, AI, agentic.
+- Agentic slide returns to two rows (one flow with deterministic and agentic steps, then three cards). It keeps agents acting continuously on hunts and coverage gap remediation.
+
+Removed
+- one-engine.html (the security-quick-nov12 slide).
+
 ## 0.5.0 (2026-12-16)
 
 Changed

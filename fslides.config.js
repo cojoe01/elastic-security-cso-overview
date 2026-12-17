@@ -8,11 +8,10 @@ module.exports = {
   // Slide filenames in order, relative to the slides/ directory
   slides: [
     'cover.html',
-    'one-engine.html',
-    'who-is-elastic.html',
-    'track-record.html',
     'data-is-the-problem.html',
     'speed-scale-architecture.html',
+    'who-is-elastic.html',
+    'track-record.html',
     'xdr-your-endpoint.html',
     'your-ai-your-ingest.html',
     'agents-and-workflows.html',
@@ -23,14 +22,13 @@ module.exports = {
   // Human-readable labels for the overview panel (must match slides array length)
   labels: [
     'Cover',
-    'From ingest to action, one engine',
-    'High stakes, real results',
-    'Security is not new here',
     'Security is a data problem',
     'Land it, age it, keep it in region',
+    'High stakes, real results',
+    'Security is not new here',
     'XDR: your endpoint, ours, or both',
     'Your AI, your ingest, your call',
-    'Agents think, workflows act, you decide',
+    'Workflows orchestrate, agents keep hunting',
     'Thank you',
     'Version history (hidden)',
   ],

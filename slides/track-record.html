@@ -7,18 +7,18 @@
 <style>
   h1{font-size:46px;max-width:1136px}
   .sub{font-size:17px;max-width:1100px;margin-top:12px}
-  .cols{position:absolute;left:72px;right:72px;top:204px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;z-index:2}
+  .cols{position:absolute;left:72px;right:72px;top:204px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px;z-index:2}
   .col{position:relative;padding-top:26px}
   .col::before{content:'';position:absolute;left:0;top:0;width:18px;height:18px;background:#fff;border:3px solid var(--c)}
-  .col::after{content:'';position:absolute;left:18px;right:-20px;top:8px;height:3px;background:var(--c)}
-  .yr{font:600 20px/1 var(--mono);letter-spacing:-.5px;color:var(--c)}
-  .col h3{font-size:17px;font-weight:600;letter-spacing:-.4px;margin:5px 0 4px}
-  .col .st{font-size:12.5px;line-height:1.4;color:var(--grey);height:36px}
-  .it{display:flex;gap:9px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.3;color:var(--ink);font-weight:500}
-  .it b{flex:none;width:34px;font:600 10.5px/1.5 var(--mono);color:var(--c);letter-spacing:.02em}
+  .col::after{content:'';position:absolute;left:18px;right:-16px;top:8px;height:3px;background:var(--c)}
+  .yr{font:600 17px/1 var(--mono);letter-spacing:-.5px;color:var(--c)}
+  .col h3{font-size:16px;font-weight:600;letter-spacing:-.4px;margin:5px 0 4px}
+  .col .st{font-size:12px;line-height:1.4;color:var(--grey);height:50px}
+  .it{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.3;color:var(--ink);font-weight:500}
+  .it b{flex:none;width:31px;font:600 10px/1.5 var(--mono);color:var(--c);letter-spacing:.02em}
   .it.ac b{color:#02857F}
   .it.ai b{color:var(--pink)}
-  .it small{display:block;font-weight:400;font-size:11.5px;color:var(--grey);margin-top:1px}
+  .it small{display:block;font-weight:400;font-size:11px;color:var(--grey);margin-top:1px}
   .it.pivot{background:#EAF2FF;border:1px solid var(--blue);padding:7px 8px;margin:4px 0;font-weight:600}
   .list{margin-top:10px}
   .legend{position:absolute;right:72px;top:62px;display:flex;gap:16px;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);z-index:2}
@@ -29,22 +29,22 @@
 <body data-foot="Elastic Security CSO Overview · Timeline">
 <div class="z">
   <div class="eyebrow in1">Timeline · Track record</div>
-  <h1 class="in2">Security is not new here. <span class="b">16 years of it.</span></h1>
-  <p class="sub in3">Teams solved security use cases on Elastic from the start. ECS made it out of the box.</p>
+  <h1 class="in2">Security is not new here. <span class="b">It does more now.</span></h1>
+  <p class="sub in3">It just does more out of the box than ever, because ECS gave us a known schema to build on.</p>
 </div>
 <div class="legend in3"><span><i></i>Product</span><span class="a"><i></i>Acquisition</span><span class="i"><i></i>AI and agents</span></div>
 
 <div class="cols in4">
   <div class="col" style="--c:#98A2B3">
     <div class="yr">2010 to 2018</div><h3>Build it yourself</h3>
-    <div class="st">People solved security on the stack from day one.</div>
+    <div class="st">People built security on the stack themselves.</div>
     <div class="list">
       <div class="it"><b>2010</b><span>Elasticsearch and Kibana are born</span></div>
       <div class="it"><b>2012</b><span>ELK Stack is formed</span></div>
       <div class="it ac"><b>2015</b><span>Found joins<small>Elasticsearch as a service, Elastic Cloud</small></span></div>
       <div class="it ac"><b>2015</b><span>Packetbeat joins</span></div>
       <div class="it ac"><b>2016</b><span>Prelert joins<small>Machine learning platform</small></span></div>
-      <div class="it"><b>2018</b><span>Automated anomaly detection and time series forecasting</span></div>
+      <div class="it"><b>2018</b><span>Anomaly detection and time series forecasting</span></div>
     </div>
   </div>
   <div class="col" style="--c:#0B64DD">
@@ -53,7 +53,7 @@
     <div class="list">
       <div class="it pivot"><b>2019</b><span>ECS 1.0 becomes the standard in 7.x<small>Normalized data, content built on it</small></span></div>
       <div class="it"><b>2019</b><span>SIEM is GA</span></div>
-      <div class="it ac"><b>2019</b><span>Endgame joins<small>Endpoint prevention, detection, and response</small></span></div>
+      <div class="it ac"><b>2019</b><span>Endgame joins<small>Endpoint prevention, detection, response</small></span></div>
       <div class="it"><b>2020</b><span>Threat intel SIEM integration</span></div>
       <div class="it"><b>2020</b><span>Elastic Security unified<small>SIEM and endpoint, one product</small></span></div>
       <div class="it"><b>2020</b><span>Searchable snapshots</span></div>
@@ -61,7 +61,7 @@
     </div>
   </div>
   <div class="col" style="--c:#02BCB7">
-    <div class="yr">2021 to 2023</div><h3>One agent, XDR</h3>
+    <div class="yr">2021 to 2022</div><h3>One agent, XDR</h3>
     <div class="st">Endpoint, cloud, and SIEM data on one agent and one schema.</div>
     <div class="list">
       <div class="it"><b>2021</b><span>Elastic Agent</span></div>
@@ -70,18 +70,28 @@
       <div class="it ac"><b>2022</b><span>build.security and Cmd join</span></div>
       <div class="it"><b>2022</b><span>ML model management</span></div>
       <div class="it"><b>2022</b><span>XDR and Cloud Security</span></div>
-      <div class="it"><b>2023</b><span>ES|QL</span></div>
-      <div class="it ai"><b>2023</b><span>AI Assistant</span></div>
-      <div class="it"><b>2023</b><span>ECS donated to OpenTelemetry</span></div>
     </div>
   </div>
   <div class="col" style="--c:#F04E98">
-    <div class="yr">2024 to 2026</div><h3>AI and agents</h3>
-    <div class="st">Agents and workflows on the same normalized data.</div>
+    <div class="yr">2023 to 2024</div><h3>Search meets AI</h3>
+    <div class="st">Semantic search and AI arrive in the platform.</div>
     <div class="list">
+      <div class="it"><b>2023</b><span>ES|QL</span></div>
+      <div class="it ai"><b>2023</b><span>ELSER<small>Learned sparse encoder, semantic search</small></span></div>
+      <div class="it ai"><b>2023</b><span>ESRE<small>Elasticsearch Relevance Engine</small></span></div>
+      <div class="it ai"><b>2023</b><span>AI Assistant</span></div>
+      <div class="it"><b>2023</b><span>ECS donated to OpenTelemetry</span></div>
       <div class="it"><b>2024</b><span>Search AI Lake and Serverless</span></div>
       <div class="it ai"><b>2024</b><span>Attack Discovery</span></div>
+    </div>
+  </div>
+  <div class="col" style="--c:#1D1E24">
+    <div class="yr">2025 to 2026</div><h3>Agents and workflows</h3>
+    <div class="st">Agents and workflows on the same normalized data.</div>
+    <div class="list">
       <div class="it ac"><b>2025</b><span>Keep joins<small>Becomes Elastic Workflows</small></span></div>
+      <div class="it ac"><b>2025</b><span>Jina AI joins<small>Embeddings and rerankers</small></span></div>
+      <div class="it"><b>2025</b><span>BBQ and DiskBBQ vector search</span></div>
       <div class="it ai"><b>2025</b><span>Automatic Migration</span></div>
       <div class="it ai"><b>2026</b><span>Agent Builder GA</span></div>
       <div class="it ai"><b>2026</b><span>Workflows GA</span></div>
