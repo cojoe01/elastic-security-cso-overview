@@ -14,6 +14,13 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.8.2 (2026-12-16)
+
+Changed
+- Platform slide: search, AI and ML, and automate are always pink and pulse together continuously, instead of lighting one at a time. Ingest, process, and store still light in order, once.
+- Timeline headline: "Security is not new here. The experience is." Subheading: teams have solved security use cases on Elastic for years; now it is a purpose-built experience for human and silicon analysts.
+- Agentic slide headline: "Workflows orchestrate. Agents never fatigue." (slide body unchanged).
+
 ## 0.8.1 (2026-12-16)
 
 Changed

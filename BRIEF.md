@@ -1,6 +1,6 @@
 # Elastic Security CSO Overview
 
-Current version: 0.8.1 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
+Current version: 0.8.2 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
 
 ## Audience and occasion
 CSO / CISO and their leadership team, including government and regulated-industry buyers. A technical overview pitch of Elastic and Elastic Security.
@@ -13,10 +13,10 @@ The audience should believe: Elastic's data engine is the right foundation for s
 2. Security is a data problem; our cloud, your cloud, on-prem: `data-is-the-problem.html`
 3. Land it, age it, keep it in region: hot to frozen under ILM, regional deployments, cross-cluster search: `speed-scale-architecture.html`
 4. High stakes, real results: six customer stories: `who-is-elastic.html`
-5. Security is not new here, it does more now: five-era timeline with ECS as the pivot: `track-record.html`
+5. Security is not new here, the experience is: five-era timeline with ECS as the pivot: `track-record.html`
 6. XDR: your endpoint, ours, or both: `xdr-your-endpoint.html`
 7. Your AI, your ingest, your call: `your-ai-your-ingest.html`
-8. Workflows orchestrate, agents keep hunting: `agents-and-workflows.html`
+8. Workflows orchestrate, agents never fatigue: `agents-and-workflows.html`
 9. Thank you: `closing.html`
 10. Version history (hidden): `version.html`
 
@@ -38,6 +38,8 @@ Revision 7 comments (summary): engine tiles animation should light each tile in 
 Revision 8 comments (summary): engine tiles should reflect chronology (ingest, process, store) versus a continuous loop (search, AI and ML, automate) in a different color; remove BBQ, keep DiskBBQ; highlight AI Assistant and Automatic Migration; agentic slide should go back to the inspirational slide.
 
 Revision 9 comments (summary): the agentic slide must be the AlertZero pitch slide 7 (What is a Watch?); only the heading and subheading change, to say deterministic workflows call agentic agents for an efficient always-on SOC with configurable autonomy and orchestration.
+
+Revision 10 comments (summary): loop tiles (search, AI and ML, automate) should be red-pink all the time and pulse together; timeline message is that solving security use cases with Elastic is not new but now there is a purpose-built experience for human and silicon analysts; agentic headline "workflows orchestrate and agents never fatigue".
 
 ## Sources used (public, checked 2026-12-16)
 - Elastic docs: third-party response actions, Agent Builder with Workflows, AI-assisted operations, Automatic Migration.
