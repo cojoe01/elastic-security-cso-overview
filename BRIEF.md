@@ -1,6 +1,6 @@
 # Elastic Security CSO Overview
 
-Current version: 0.8.0 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
+Current version: 0.8.1 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
 
 ## Audience and occasion
 CSO / CISO and their leadership team, including government and regulated-industry buyers. A technical overview pitch of Elastic and Elastic Security.
@@ -36,6 +36,8 @@ Revision 6 comments (summary): drop the engine slide; timeline adds Jina AI, ELS
 Revision 7 comments (summary): engine tiles animation should light each tile in turn; add APM and make the middle taller; drop HA wording on Cold; highlight Elastic Defend, Attack Discovery, Agent Builder, AlertZero on the timeline and remove the technical preview wording; agentic slide takes inspiration from the AlertZero pitch key takeaways slide, combining workflows and agents.
 
 Revision 8 comments (summary): engine tiles should reflect chronology (ingest, process, store) versus a continuous loop (search, AI and ML, automate) in a different color; remove BBQ, keep DiskBBQ; highlight AI Assistant and Automatic Migration; agentic slide should go back to the inspirational slide.
+
+Revision 9 comments (summary): the agentic slide must be the AlertZero pitch slide 7 (What is a Watch?); only the heading and subheading change, to say deterministic workflows call agentic agents for an efficient always-on SOC with configurable autonomy and orchestration.
 
 ## Sources used (public, checked 2026-12-16)
 - Elastic docs: third-party response actions, Agent Builder with Workflows, AI-assisted operations, Automatic Migration.

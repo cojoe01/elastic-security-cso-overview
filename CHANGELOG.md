@@ -14,6 +14,11 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.8.1 (2026-12-16)
+
+Changed
+- Agentic slide replaced with slide 7 of alert-zero-pitch-template (What is a Watch?), content unchanged. Heading: "Workflows orchestrate. Agents keep hunting." Subheading: deterministic workflows call agentic agents to run an efficient, always-on SOC with configurable autonomy and orchestration.
+
 ## 0.8.0 (2026-12-16)
 
 Changed

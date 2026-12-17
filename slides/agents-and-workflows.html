@@ -5,50 +5,161 @@
 <title>Workflows orchestrate. Agents keep hunting.</title>
 <link rel="stylesheet" href="style/eweb.css">
 <style>
-  h1{font-size:52px;letter-spacing:-1.8px}
+  h1{font-size:44px;letter-spacing:-1.6px}
+  .sub{font-size:17px;margin-top:6px;max-width:1136px}
 
-  .rows{position:absolute;left:72px;top:166px;width:1136px;display:flex;flex-direction:column;gap:14px;z-index:2}
-  .r{position:relative;height:112px;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;background:#fff;border:1px solid var(--line);opacity:0;animation:slide .6s cubic-bezier(.2,.85,.25,1) both}
-  .r:nth-child(1){--a:var(--blue);animation-delay:.3s} .r:nth-child(2){--a:var(--teal-d);animation-delay:.55s} .r:nth-child(3){--a:var(--pink);animation-delay:.8s}
-  @keyframes slide{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
-  .r::before{content:"";position:absolute;left:-1px;top:-1px;bottom:-1px;width:6px;background:var(--a);transform-origin:top;animation:bar .5s ease both;animation-delay:inherit}
-  @keyframes bar{from{transform:scaleY(0)}to{transform:none}}
-  .n{padding-left:26px;font:600 52px/1 var(--sans);letter-spacing:-2px;color:var(--a)}
-  .t{padding-right:30px}
-  .t h3{font:600 22px var(--sans);letter-spacing:-.7px;color:var(--ink)}
-  .t p{margin-top:7px;font-size:15px;line-height:1.42;color:var(--char)}
+  .dg{position:absolute;left:72px;top:172px;width:1136px;height:480px;z-index:2}
+  .dg > *{position:absolute}
+  svg.ln{left:0;top:0;width:1136px;height:140px;z-index:1;overflow:visible}
 
-  .cl{position:absolute;left:72px;top:556px;width:1128px;height:92px;background:var(--blue);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:flex;align-items:center;padding:0 34px;z-index:2;opacity:0;animation:rise .7s cubic-bezier(.2,.9,.25,1.05) 1.25s both}
-  .cl p{font-size:18px;line-height:1.4;color:#fff}
-  .cl b{color:var(--teal);font-weight:600}
-  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .soc{left:338px;top:0;width:460px;height:58px;background:#fff;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--blue);z-index:2;display:flex;align-items:center;gap:14px;padding:0 16px;animation:drop .6s cubic-bezier(.2,.9,.25,1.05) .15s both}
+  .soc svg{width:44px;height:26px;flex:none}
+  .soc b{display:block;font:600 16px var(--sans);letter-spacing:-.4px}
+  .soc p{margin-top:2px;font-size:11px;line-height:1.25;color:var(--char)}
+  .soc .pl{margin-left:auto;font:600 8.5px var(--mono);letter-spacing:.14em;color:var(--blue);border:1px solid var(--blue);border-radius:10px;padding:3px 9px}
+  @keyframes drop{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+
+  .w{top:96px;width:269px;height:166px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);z-index:2;padding:12px 14px 14px;display:flex;flex-direction:column;opacity:0;animation:drop .6s cubic-bezier(.2,.9,.25,1.05) both}
+  .w .k{font:600 9px var(--mono);letter-spacing:.16em;color:var(--c)}
+  .w h3{margin-top:5px;font:600 22px var(--sans);letter-spacing:-.8px;color:var(--ink)}
+  .w p{margin-top:6px;font-size:11.5px;line-height:1.35;color:var(--char)}
+  .md{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+  .md i{font:500 8px/1 var(--mono);letter-spacing:.1em;font-style:normal;text-align:center;padding:7px 0;background:#EEF1F6;border:1px solid var(--line);color:var(--grey);opacity:0;animation:pop .35s ease both}
+  .md i.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:600}
+  @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+
+  .cap{left:0;right:0;top:272px;text-align:center;font:600 9.5px var(--mono);letter-spacing:.14em;color:var(--blue);text-transform:uppercase;opacity:0;animation:fade .5s ease 1.4s both}
+  @keyframes fade{to{opacity:1}}
+
+  .ev{left:0;top:292px;width:1136px;height:62px;background:#EEF1F6;border:1px solid var(--line);display:grid;grid-template-columns:100px repeat(4,minmax(0,1fr));z-index:2;opacity:0;animation:rise .6s cubic-bezier(.2,.9,.25,1.05) 1.3s both;overflow:hidden}
+  .ev > div{padding:10px 12px;border-left:1px solid var(--line)}
+  .ev > div:first-child{border-left:0;display:flex;align-items:center;font:600 9.5px var(--mono);letter-spacing:.16em;color:var(--blue)}
+  .ev b{display:block;font:600 14px var(--sans);letter-spacing:-.3px;color:var(--ink)}
+  .ev p{margin-top:3px;font-size:10px;line-height:1.35;color:var(--char)}
+  @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+  .pf{left:0;top:366px;width:1136px;height:122px;border:1px solid var(--slate);z-index:2;opacity:0;animation:rise .6s cubic-bezier(.2,.9,.25,1.05) 1.6s both}
+  .pf .pill{position:absolute;left:14px;top:-9px;background:#fff;border:1px solid var(--slate);border-radius:10px;padding:2px 10px;font:600 9px var(--mono);letter-spacing:.16em;color:var(--grey)}
+  .pf .tg{position:absolute;right:14px;top:-10px;background:#fff;padding:0 8px;font:600 14px var(--sans);letter-spacing:-.4px;color:var(--ink)}
+  .cs{position:absolute;left:10px;right:10px;top:14px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+  .c{height:56px;background:#fff;border:1.5px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6px;opacity:0;animation:pop .35s ease both}
+  .c.k{border-color:var(--pink)}
+  .c b{font:600 13px/1.1 var(--sans);letter-spacing:-.4px;color:var(--ink)}
+  .c span{margin-top:4px;font-size:9.5px;line-height:1.25;color:var(--char)}
+  .es{position:absolute;left:10px;right:10px;bottom:10px;height:34px;background:#0B1F63;color:#fff;display:flex;align-items:center;gap:14px;padding:0 14px;opacity:0;animation:rise .5s ease 2.2s both}
+  .es b{font:600 16px var(--sans);letter-spacing:-.5px}
+  .es span{font-size:11px;color:#C9D6F5}
+  .es em{margin-left:auto;font:600 9px var(--mono);letter-spacing:.14em;font-style:normal;color:#9DB4E8}
 </style>
 </head>
 <body data-foot="Elastic Security CSO Overview · Agentic SOC">
 <div class="z">
-  <div class="eyebrow in1">Agentic SOC · Workflows, Agent Builder, and AlertZero</div>
+  <div class="eyebrow in1">Agentic SOC · <b>Workflows and AlertZero Watches</b></div>
   <h1 class="in2">Workflows orchestrate. <span class="b">Agents keep hunting.</span></h1>
+  <p class="sub in3">Deterministic workflows call agentic agents to run an efficient, always-on SOC with configurable autonomy and orchestration</p>
 </div>
 
-<div class="rows">
-  <div class="r">
-    <div class="n">01</div>
-    <div class="t"><h3>Workflows orchestrate the repeatable.</h3><p>Native, deterministic steps for triggers, enrichment, containment, and cases. Same steps, same order, same result, with no model tokens spent on them.</p></div>
+<div class="dg" id="dg">
+  <svg class="ln" id="ln" viewBox="0 0 1136 140"></svg>
+
+  <div class="soc">
+    <svg viewBox="0 0 44 26"><g fill="#1D1E24"><circle cx="8" cy="8" r="5.5"/><path d="M0 24c0-7 3.5-10 8-10s8 3 8 10z"/><circle cx="22" cy="8" r="5.5"/><path d="M14 24c0-7 3.5-10 8-10s8 3 8 10z"/><circle cx="36" cy="8" r="5.5"/><path d="M28 24c0-7 3.5-10 8-10s8 3 8 10z"/></g></svg>
+    <div><b>Your SOC team</b><p>Sets the bounds. Makes the calls that matter.</p></div>
+    <span class="pl">DECIDES</span>
   </div>
-  <div class="r">
-    <div class="n">02</div>
-    <div class="t"><h3>Agents keep hunting.</h3><p>AlertZero agents work continuously on your data: hunting threats, closing detection coverage gaps, tuning noisy rules, and triaging alerts. Workflows call agents for judgment, and agents call workflows to act.</p></div>
+
+  <div class="w" style="left:0;--c:#02BCB7;animation-delay:.8s">
+    <div class="k">REACTIVE</div><h3>Triage Watch</h3>
+    <p>Works every alert: enriches, decides true or false, closes the noise with a reason, escalates the real ones.</p>
+    <div class="md"><i>MANUAL</i><i>ASSISTED</i><i class="on">SUPERVISED</i></div>
   </div>
-  <div class="r">
-    <div class="n">03</div>
-    <div class="t"><h3>Analysts decide.</h3><p>Every step is visible, and you approve every consequential action before it runs. You set how much each agent does on its own: manual, assisted, or supervised.</p></div>
+  <div class="w" style="left:289px;--c:#B8741A;animation-delay:.92s">
+    <div class="k">PROACTIVE</div><h3>Hunt Watch</h3>
+    <p>Hunts your environment continuously, driven by what runs in it and what the threat research says.</p>
+    <div class="md"><i>MANUAL</i><i class="on">ASSISTED</i><i>SUPERVISED</i></div>
+  </div>
+  <div class="w" style="left:578px;--c:#0E9F6E;animation-delay:1.04s">
+    <div class="k">DETECTION ENGINEERING</div><h3>Detection Watch</h3>
+    <p>Learns from the other Watches: proposes rule tuning and new rules for gaps. Never changes a rule without approval.</p>
+    <div class="md"><i class="on">MANUAL</i><i>ASSISTED</i><i>SUPERVISED</i></div>
+  </div>
+  <div class="w" style="left:867px;--c:#F04E98;animation-delay:1.16s">
+    <div class="k">SPECIALIST</div><h3>Forensics Watch</h3>
+    <p>Specialist depth when needed: forensics, malware analysis, exploit paths. High-impact conclusions stay under review.</p>
+    <div class="md"><i class="on">MANUAL</i><i>ASSISTED</i><i>SUPERVISED</i></div>
+  </div>
+
+  <div class="cap">You set how far each Watch goes. Manual, assisted or supervised, per Watch, changed any time.</div>
+
+  <div class="ev">
+    <div>EVERY WATCH</div>
+    <div><b>Has one job</b><p>Triage, investigate, hunt, tune or analyse. Not a chatbot that does everything.</p></div>
+    <div><b>Is always on</b><p>Runs on triggers and schedules, day and night, on Elastic Workflows and Agent Builder.</p></div>
+    <div><b>Shows its work</b><p>Every conclusion is a Proposal with evidence and a reason, attached to the Investigation.</p></div>
+    <div><b>Reports to you</b><p>Nothing consequential happens without a person, at the level you chose.</p></div>
+  </div>
+
+  <div class="pf">
+    <span class="pill">ELASTIC SECURITY · POWERS EVERY WATCH ↑</span>
+    <span class="tg">Built in, <span class="b">not bolted on.</span></span>
+    <div class="cs">
+      <div class="c"><b>Detection Engine</b><span>Rules and ML</span></div>
+      <div class="c"><b>Attack Discovery</b><span>Alerts into attack chains</span></div>
+      <div class="c"><b>Entity Analytics</b><span>UEBA and risk scoring</span></div>
+      <div class="c k"><b>Elastic Defend</b><span>Endpoint prevention and response</span></div>
+      <div class="c"><b>Elastic Workflows</b><span>Durable, reliable execution</span></div>
+      <div class="c"><b>Agent Builder</b><span>Agents, skills, reasoning traces</span></div>
+      <div class="c"><b>Inference Service</b><span>Elastic-hosted and your own models</span></div>
+    </div>
+    <div class="es"><b>Elasticsearch</b><span>All your data, at retention. Every verdict is a query you can re-run.</span><em>ES|QL · CONTEXT ENGINE</em></div>
   </div>
 </div>
-
-<div class="cl"><p>This is the <b>agentic SOC</b> in Elastic Security: workflows and agents in one flow, adopted at your pace, with your people in command of every consequential action, wherever your data lives.</p></div>
 
 <script src="style/eweb.js"></script>
 <script src="/js/fuckslides.js"></script>
-<script>EW.dots({x: 1060, y: 16, w: 190, h: 140, gap: 9, r: .9, seed: 87, blobs: 2, thr: .45});</script>
+<script>
+(function(){
+  const ln = document.getElementById('ln'), NS = 'http://www.w3.org/2000/svg';
+  const still = navigator.webdriver;
+  const centers = [134.5, 423.5, 712.5, 1001.5], SOCX = 568, BUS = 77;
+  const dots = [];
+  centers.forEach((cx, i) => {
+    // the org-chart line, drawn from the SOC team down to each Watch
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M${SOCX} 58 V${BUS} H${cx} V96`);
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#7B8799'); p.setAttribute('stroke-width', 1.8);
+    p.setAttribute('pathLength', 1); p.setAttribute('stroke-dasharray', 1); p.setAttribute('stroke-dashoffset', still ? 0 : 1);
+    if (!still) p.style.animation = `draw .5s ease ${.45 + i * .1}s forwards`;
+    ln.appendChild(p);
+    // a blue signal runs back up each line to the SOC team
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', 5); c.setAttribute('fill', '#0B64DD'); c.setAttribute('cx', -20); c.setAttribute('cy', -20); c.setAttribute('opacity', 0);
+    ln.appendChild(c);
+    dots.push({p, c, len: p.getTotalLength(), at: 2 + i * .55, dur: 1.9});
+  });
+  const s = document.createElement('style'); s.textContent = '@keyframes draw{to{stroke-dashoffset:0}}'; document.head.appendChild(s);
+
+  // mode pills pop in after their card lands
+  document.querySelectorAll('.w').forEach((w, wi) => w.querySelectorAll('i').forEach((el, i) => { el.style.animationDelay = (.8 + wi * .12 + .35 + i * .08) + 's'; }));
+
+  document.querySelectorAll('.c').forEach((el, i) => { el.style.animationDelay = (1.75 + i * .08) + 's'; });
+
+  const T0 = performance.now();
+  const tick = now => {
+    const t = (now - T0) / 1000;
+    dots.forEach(d => {
+      if (t < d.at) return;
+      const u = ((t - d.at) % (d.dur + .7)) / d.dur;
+      if (u > 1){ d.c.setAttribute('opacity', 0); return; }
+      const pt = d.p.getPointAtLength(d.len * (1 - u));   // from the Watch up to the SOC team
+      d.c.setAttribute('cx', pt.x); d.c.setAttribute('cy', pt.y);
+      d.c.setAttribute('opacity', Math.min(1, u * 8, (1 - u) * 8));
+    });
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+<script>EW.dots({x: 1060, y: 16, w: 190, h: 140, gap: 9, r: .9, seed: 94, blobs: 2, thr: .45});</script>
 </body>
 </html>
