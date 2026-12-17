@@ -1,6 +1,6 @@
 # Elastic Security CSO Overview
 
-Current version: 0.8.2 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
+Current version: 0.8.3 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
 
 ## Audience and occasion
 CSO / CISO and their leadership team, including government and regulated-industry buyers. A technical overview pitch of Elastic and Elastic Security.

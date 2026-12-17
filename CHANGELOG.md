@@ -14,6 +14,11 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.8.3 (2026-12-16)
+
+Changed
+- Thank you slide: the proof of value line is replaced with a short invitation to come back for a deep dive, with demos for the wider team.
+
 ## 0.8.2 (2026-12-16)
 
 Changed
