@@ -1,6 +1,6 @@
 # Elastic Security CSO Overview
 
-Current version: 0.6.0 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
+Current version: 0.7.0 (see `CHANGELOG.md` and the hidden `slides/version.html`). Draft.
 
 ## Audience and occasion
 CSO / CISO and their leadership team, including government and regulated-industry buyers. A technical overview pitch of Elastic and Elastic Security.
@@ -33,6 +33,8 @@ Revision 5 comments (summary): who is Elastic loses the left panel and gets a ne
 
 Revision 6 comments (summary): drop the engine slide; timeline adds Jina AI, ELSER, ESRE, vector search and DiskBBQ and loses the 16 years wording (security is not new here, it just does more out of the box); data slide to position 2 and speed slide to 3; agentic slide back to native workflows orchestrating deterministic and agentic operations with agents acting continuously on hunts and gap remediation, less clutter.
 
+Revision 7 comments (summary): engine tiles animation should light each tile in turn; add APM and make the middle taller; drop HA wording on Cold; highlight Elastic Defend, Attack Discovery, Agent Builder, AlertZero on the timeline and remove the technical preview wording; agentic slide takes inspiration from the AlertZero pitch key takeaways slide, combining workflows and agents.
+
 ## Sources used (public, checked 2026-12-16)
 - Elastic docs: third-party response actions, Agent Builder with Workflows, AI-assisted operations, Automatic Migration.
 - Elastic customer stories verified on elastic.co/customers: Smart DCC, Siemens, Chainguard, Texas A&M University System, US city government, SNC. Results are customer-reported. Air Force and Lawrence Livermore appear on Joe's customer logo slide. The ESG total cost of ownership study could not be verified and is not used.
@@ -40,7 +42,7 @@ Revision 6 comments (summary): drop the engine slide; timeline adds Jina AI, ELS
 - ECS: announced February 2019, 1.0 GA April 2019 (Elastic blog and press). Elastic Cloud on Kubernetes 1.0 GA January 2020. Other 2019 to 2023 placements follow Elastic's own track record slide.
 - ELSER and ESRE: Elastic blog, May 2023. DiskBBQ: Elasticsearch 9.2, Elastic press release October 30, 2025. Jina AI acquisition completed October 9, 2025.
 - Data tiers and Eland and OpenAI-compatible models: Elastic docs.
-- AlertZero: Elastic press release (October 8, 2026) and Security Labs posts; technical preview, available with Elastic Security 9.6 from December 7, 2026.
+- AlertZero (Elastic documents it as technical preview as of December 2026; that wording is removed from the slides at Joe's request): Elastic press release (October 8, 2026) and Security Labs posts; technical preview, available with Elastic Security 9.6 from December 7, 2026.
 - Elastic blog and press: FedRAMP High for Elastic Cloud Hosted, Gartner SIEM 2025, IDC MarketScape SIEM 2026, Forrester Wave Q2 2025, ECS and OpenTelemetry convergence, Keep and other acquisitions.
 
 ## Assumptions

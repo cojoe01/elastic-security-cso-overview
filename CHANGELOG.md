@@ -14,6 +14,14 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.7.0 (2026-12-16)
+
+Changed
+- Platform slide: the six engine tiles now light in sequence (ingest through automate), none permanently lit. APM added as a data source. The middle architecture is taller. The bottom statements are single line.
+- Speed and scale: "HA options with Enterprise" removed from Cold.
+- Timeline: Elastic Defend, Attack Discovery, Agent Builder, and AlertZero are highlighted. "Technical preview" removed from the AlertZero wording on slides and notes.
+- Agentic slide restyled after alert-zero-pitch-template slide 11 (key takeaways): three numbered rows with workflow, agent, and analyst chips, and a closing callout. Title and headline kept.
+
 ## 0.6.0 (2026-12-16)
 
 Added

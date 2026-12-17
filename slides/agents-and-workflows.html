@@ -8,25 +8,17 @@
   h1{font-size:46px;max-width:1136px}
   .sub{font-size:17px;max-width:1140px;margin-top:12px}
   .abs{position:absolute;z-index:2}
-  .cap{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
-  .pipe{left:72px;right:72px;top:246px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
-  .pipe .st{position:relative;height:112px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);padding:12px 14px}
-  .pipe .st:not(:last-child)::after{content:'\2192';position:absolute;right:-20px;top:44px;font:500 17px var(--mono);color:var(--blue)}
-  .pipe .st .k{font:600 9.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
-  .pipe .st h4{font-size:16px;font-weight:600;letter-spacing:-.3px;margin:6px 0 4px}
-  .pipe .st p{font-size:12.5px;line-height:1.38;color:var(--grey)}
-  .pipe .st.ag{border-color:var(--ink);border-top-color:var(--pink);box-shadow:5px 5px 0 var(--pink)}
-  .pipe .st.hu{border-color:var(--ink);border-top-color:var(--ink)}
-  .key{right:72px;top:216px;display:flex;gap:18px;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
-  .key i{display:inline-block;width:8px;height:8px;margin-right:6px}
-  .three{left:72px;right:72px;top:402px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .three .card{height:170px;padding:18px 22px}
-  .three .tag{color:var(--blue);margin-bottom:8px}
-  .three h3{font-size:19px;font-weight:600;letter-spacing:-.5px;margin-bottom:8px}
-  .three p{font-size:14px;line-height:1.5;color:var(--char)}
-  .three .sb{border-color:var(--ink);box-shadow:6px 6px 0 var(--blue)}
-  .three .sp{border-color:var(--ink);box-shadow:6px 6px 0 var(--pink)}
-  .three .st2{border-color:var(--ink);box-shadow:6px 6px 0 var(--teal)}
+  .rows{left:72px;right:72px;top:200px}
+  .row{position:relative;display:flex;align-items:center;gap:26px;height:104px;margin-bottom:14px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);padding:0 28px 0 24px}
+  .row .no{flex:none;width:66px;font:500 46px/1 var(--sans);letter-spacing:-2px;color:var(--c)}
+  .row .tx{flex:1;max-width:690px}
+  .row h3{font-size:20px;font-weight:600;letter-spacing:-.5px;margin-bottom:5px}
+  .row p{font-size:13.5px;line-height:1.5;color:var(--char)}
+  .chips{flex:none;display:grid;grid-template-columns:repeat(2,auto);gap:7px;justify-content:end}
+  .chips span{font:600 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border:1px solid var(--c);color:var(--c);background:#fff;text-align:center;white-space:nowrap}
+  .chips.solid span{background:var(--c);color:#fff}
+  .call{left:72px;right:72px;top:564px;height:66px;background:var(--blue);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);display:flex;align-items:center;padding:0 34px;font-size:16.5px;line-height:1.5;color:#fff}
+  .call b{color:var(--teal);font-weight:600}
 </style>
 </head>
 <body data-foot="Elastic Security CSO Overview · Agentic SOC">
@@ -36,25 +28,26 @@
   <p class="sub in3">Native Elastic Workflows run deterministic and agentic steps in one flow. Agents act continuously on hunts and gap remediation.</p>
 </div>
 
-<div class="abs cap in4" style="left:72px;top:216px">One flow, both kinds of step</div>
-<div class="abs key in4">
-  <span><i style="background:var(--blue)"></i>Deterministic</span>
-  <span><i style="background:var(--pink)"></i>Agentic</span>
-  <span><i style="background:var(--ink)"></i>Human</span>
-</div>
-<div class="abs pipe in5">
-  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Trigger</h4><p>An alert, a schedule, or Attack Discovery</p></div>
-  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Enrich</h4><p>Loop over hosts, users, and hashes</p></div>
-  <div class="st ag" style="--c:var(--pink)"><div class="k">Agent</div><h4>Reason</h4><p>Summarize evidence into a verdict</p></div>
-  <div class="st hu" style="--c:var(--ink)"><div class="k">Human</div><h4>Approve</h4><p>The analyst reviews the plan</p></div>
-  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Contain</h4><p>Isolate the host, native or third-party EDR</p></div>
-  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Record</h4><p>Open the case, notify the channel</p></div>
+<div class="abs rows in4">
+  <div class="row" style="--c:var(--blue)">
+    <div class="no">01</div>
+    <div class="tx"><h3>Workflows orchestrate the repeatable.</h3><p>Native, deterministic steps for triggers, enrichment, containment, and cases. Same steps, same order, same result, with no model tokens spent on them.</p></div>
+    <div class="chips" style="margin-left:auto"><span>Trigger</span><span>Enrich</span><span>Contain</span><span>Record</span></div>
+  </div>
+  <div class="row" style="--c:var(--pink)">
+    <div class="no">02</div>
+    <div class="tx"><h3>Agents keep hunting.</h3><p>AlertZero agents work continuously on your data. Workflows call agents for judgment, and agents call workflows to act, in the same flow.</p></div>
+    <div class="chips solid" style="margin-left:auto"><span>Hunt</span><span>Close gaps</span><span>Tune rules</span><span>Triage</span></div>
+  </div>
+  <div class="row" style="--c:var(--teal);--tc:#02857F">
+    <div class="no" style="color:#02857F">03</div>
+    <div class="tx"><h3>Analysts decide.</h3><p>Every step is visible, high-impact actions wait for approval, and you set each agent's autonomy: manual, assisted, or supervised.</p></div>
+    <div class="chips" style="margin-left:auto;--c:#02857F"><span>Approve</span><span>Autonomy</span></div>
+  </div>
 </div>
 
-<div class="abs three in6">
-  <div class="card sb"><div class="tag">Workflows · orchestrate</div><h3>Deterministic first</h3><p>Same steps, same order, same result. Deterministic steps cost no model tokens, so agents are called only where judgment is needed.</p></div>
-  <div class="card sp"><div class="tag">Agents · continuous</div><h3>Always on the work</h3><p>AlertZero Workers run on schedules and events: hunting threats, closing detection coverage gaps, tuning noisy rules, and triaging alerts.</p></div>
-  <div class="card st2"><div class="tag">You · in control</div><h3>Analysts decide</h3><p>High-impact actions wait for approval. Set each Worker's autonomy: Manual, Assisted, or Supervised. AlertZero is in technical preview.</p></div>
+<div class="abs call in5">
+  <div>This is the agentic SOC in Elastic Security: <b>Workflows and agents</b> in one flow, adopted at your pace, with your people in command of every consequential action.</div>
 </div>
 <script src="style/eweb.js"></script>
 <script src="/js/fuckslides.js"></script>
