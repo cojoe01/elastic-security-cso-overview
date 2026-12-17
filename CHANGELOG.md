@@ -14,6 +14,18 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.4.0 (2026-12-16)
+
+Added
+- Slide 2: "From ingest to action. One engine." copied from security-quick-nov12 (slide 3). A one-line shim in the slide supplies `EW.gen`, which this deck's style pack predates.
+- Workflows slide: deterministic steps plus agentic reasoning, with an example run (trigger, enrich, agent, approve, contain, record). Based on Elastic Security Labs (Feb 2026), the Elastic blog (Mar 2026), and the docs.
+
+Changed
+- Who is Elastic: "Proven under scrutiny. Trusted at scale." Leads with a 16 year old enterprise platform and security through public scrutiny; open source is no longer the headline.
+- Timeline moved to slide 4 and redrawn: nine milestones, one colored axis by era, alternating labels.
+- Speed and scale tiers: Warm greyed out, Cold lower-cost with HA options in Enterprise, Frozen as a cache tier over object storage serving related data at near-hot speed.
+- AI slide: OpenAI-compatible endpoints added to AI agnostic; new Open models and ML panel (Eland, OpenAI format) beside the migration path.
+
 ## 0.3.1 (2026-12-16)
 
 Changed

@@ -7,23 +7,17 @@
 <style>
   h1{font-size:46px;max-width:1136px}
   .sub{font-size:17px;max-width:1000px;margin-top:12px}
-  .leg{position:absolute;right:72px;top:62px;display:flex;gap:18px;font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey);z-index:2}
-  .leg i{display:inline-block;width:9px;height:9px;margin-right:6px;background:var(--blue)}
-  .leg .a i{background:var(--teal)} .leg .i i{background:var(--pink)}
-  .axis{position:absolute;left:72px;right:72px;top:392px;height:34px;background:var(--blue);z-index:1}
-  .axis::after{content:'';position:absolute;right:-20px;top:-9px;border-top:26px solid transparent;border-bottom:26px solid transparent;border-left:20px solid var(--blue)}
-  .t{position:absolute;width:176px;margin-left:-88px;text-align:center;z-index:2}
-  .t .y{position:absolute;left:50%;margin-left:-30px;width:60px;top:0;font:600 13px/34px var(--mono);color:#fff;text-align:center}
-  .t .stem{position:absolute;left:50%;width:1px;background:var(--slate)}
-  .t.up .stem{bottom:34px;height:10px}
-  .t.dn .stem{top:34px;height:10px}
-  .t .items{position:absolute;left:0;right:0}
-  .t.up .items{bottom:44px}
-  .t.dn .items{top:46px}
-  .it{font-size:13.5px;line-height:1.3;font-weight:500;color:var(--ink);padding-top:12px;margin-bottom:10px;position:relative}
-  .it::before{content:'';position:absolute;left:50%;margin-left:-4px;top:0;width:8px;height:8px;background:var(--blue)}
-  .it.a::before{background:var(--teal)} .it.i::before{background:var(--pink)}
-  .era{position:absolute;top:600px;height:26px;z-index:1;font:600 10.5px/26px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);text-align:center;border-top:2px solid var(--c)}
+  #tl{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:2}
+  .seg{position:absolute;top:404px;height:8px}
+  .node{position:absolute;top:396px;width:24px;height:24px;margin-left:-12px;background:#fff;border:3px solid var(--c)}
+  .lab{position:absolute;width:200px;margin-left:-100px;text-align:center}
+  .lab .y{font:600 22px/1 var(--mono);letter-spacing:-.5px;color:var(--c)}
+  .lab h3{font-size:17px;font-weight:600;letter-spacing:-.4px;margin:6px 0 4px}
+  .lab p{font-size:13px;line-height:1.4;color:var(--grey)}
+  .lab.up{bottom:348px}
+  .lab.dn{top:442px}
+  .stem{position:absolute;width:1px;background:var(--slate)}
+  .era{position:absolute;top:596px;height:30px;border-top:2px solid var(--c);font:600 11px/30px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-align:center}
 </style>
 </head>
 <body data-foot="Elastic Security CSO Overview · Timeline">
@@ -32,43 +26,39 @@
   <h1 class="in2">Track record of innovation. <span class="b">2010 to today.</span></h1>
   <p class="sub in3">Search, then security, then agents: each step built on the same data plane.</p>
 </div>
-<div class="leg in3"><span><i></i>Product</span><span class="a"><i></i>Acquisition</span><span class="i"><i></i>AI and agents</span></div>
-<div class="axis in4"></div>
 <div id="tl"></div>
 <script src="style/eweb.js"></script>
 <script src="/js/fuckslides.js"></script>
 <script>
 (function(){
-  // [year, lane, [[text, kind]]]  kind: '' product, a acquisition, i AI and agents
-  const T = [
-    [2010, 'up', [['Elasticsearch is born','']]],
-    [2012, 'dn', [['ELK Stack is formed','']]],
-    [2015, 'up', [['Found: Elastic Cloud','a']]],
-    [2016, 'dn', [['Prelert: machine learning','a']]],
-    [2019, 'up', [['SIEM is GA',''],['Endgame: endpoint','a']]],
-    [2020, 'dn', [['Elastic Security unified',''],['Searchable snapshots','']]],
-    [2021, 'up', [['Elastic Agent and Elastic Defend','']]],
-    [2022, 'dn', [['build.security and Cmd','a'],['XDR and Cloud Security','']]],
-    [2023, 'up', [['ES|QL and ECS donated to OpenTelemetry',''],['AI Assistant','i']]],
-    [2024, 'dn', [['Search AI Lake and Serverless',''],['Attack Discovery','i']]],
-    [2025, 'up', [['Keep joins, becomes Workflows','a'],['Automatic Migration','i']]],
-    [2026, 'dn', [['Agent Builder and Workflows GA','i'],['AlertZero: agentic SOC','i']]],
+  const BLUE = '#0B64DD', TEAL = '#02BCB7', PINK = '#F04E98';
+  const M = [
+    ['2010', 'Elasticsearch is born', 'The search engine at the core', BLUE],
+    ['2015', 'Elastic Cloud', 'Found joins: search as a service', BLUE],
+    ['2019', 'SIEM is GA', 'Endgame joins: endpoint protection', TEAL],
+    ['2020', 'Elastic Security', 'SIEM and endpoint, one agent', TEAL],
+    ['2022', 'XDR and Cloud Security', 'build.security and Cmd join', TEAL],
+    ['2023', 'ES|QL', 'ECS donated to OpenTelemetry', PINK],
+    ['2024', 'Search AI Lake', 'Serverless and Attack Discovery', PINK],
+    ['2025', 'Workflows', 'Keep joins. Automatic Migration', PINK],
+    ['2026', 'Agents', 'Agent Builder, Workflows GA, AlertZero', PINK],
   ];
-  const L = 72 + 62, R = 1280 - 72 - 70, root = document.getElementById('tl');
-  const xs = T.map((_, k) => L + (R - L) * k / (T.length - 1));
-  T.forEach(([yr, lane, items], k) => {
-    const d = document.createElement('div');
-    d.className = 't ' + lane + ' in' + Math.min(6, 4 + Math.floor(k / 5));
-    d.style.left = xs[k] + 'px'; d.style.top = '392px'; d.style.height = '34px';
-    d.innerHTML = '<div class="y">' + yr + '</div><div class="stem"></div><div class="items">' +
-      items.map(([t, c]) => '<div class="it ' + c + '">' + t + '</div>').join('') + '</div>';
-    root.appendChild(d);
+  const L = 72 + 100, R = 1280 - 72 - 100, root = document.getElementById('tl');
+  const xs = M.map((_, i) => L + (R - L) * i / (M.length - 1));
+  const mk = (cls, css, html) => { const d = document.createElement('div'); d.className = cls; Object.keys(css).forEach(k => k.startsWith('--') ? d.style.setProperty(k, css[k]) : (d.style[k] = css[k])); if (html) d.innerHTML = html; root.appendChild(d); return d; };
+  // coloured axis, one segment per gap, coloured by the era it leads into
+  for (let i = 0; i < M.length - 1; i++) {
+    mk('seg in4', { left: xs[i] + 'px', width: (xs[i + 1] - xs[i]) + 'px', background: M[i + 1][3] });
+  }
+  M.forEach(([y, t, s, c], i) => {
+    const up = i % 2 === 0;
+    mk('node in' + Math.min(6, 4 + Math.floor(i / 3)), { left: xs[i] + 'px', '--c': c });
+    mk('stem', { left: xs[i] + 'px', top: up ? '372px' : '420px', height: '24px' });
+    const l = mk('lab ' + (up ? 'up' : 'dn') + ' in' + Math.min(6, 4 + Math.floor(i / 3)), { left: xs[i] + 'px', '--c': c },
+      '<div class="y">' + y + '</div><h3>' + t + '</h3><p>' + s + '</p>');
   });
-  // era bands under the axis
-  const eras = [['Search', 0, 3, '#0B64DD'], ['Security', 4, 7, '#02BCB7'], ['AI and agents', 8, 11, '#F04E98']];
-  eras.forEach(([n, a, b, c]) => {
-    const e = document.createElement('div'); e.className = 'era in6'; e.style.setProperty('--c', c);
-    e.style.left = (xs[a] - 40) + 'px'; e.style.width = (xs[b] - xs[a] + 80) + 'px'; e.textContent = n; root.appendChild(e);
+  [['Search', 0, 1, BLUE], ['Security', 2, 4, TEAL], ['AI and agents', 5, 8, PINK]].forEach(([n, a, b, c]) => {
+    mk('era in6', { left: (xs[a] - 60) + 'px', width: (xs[b] - xs[a] + 120) + 'px', '--c': c }, n);
   });
 })();
 </script>

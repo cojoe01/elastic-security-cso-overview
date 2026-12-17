@@ -15,8 +15,10 @@
   .tier.hot{background:var(--blue);border-color:var(--blue);color:#fff}
   .tier.hot span{color:#DCE8FB}
   .tier.opt{border-style:dashed;background:#EAF2FF}
-  .tier.frz{background:var(--slate-l);border-color:var(--ink)}
-  .q{position:absolute;left:96px;top:236px;width:2px;height:244px;background:var(--pink);z-index:3}
+  .tier.frz{background:var(--slate-l);border-color:var(--ink);box-shadow:inset 0 -26px 0 #C9D2E0}
+  .tier.off{border-style:dashed;border-color:var(--slate);background:#F5F7FA}
+  .tier.off b{color:var(--grey-l)} .tier.off span{color:var(--grey-l)}
+  .q{position:absolute;left:96px;top:236px;width:2px;height:246px;background:var(--pink);z-index:3}
   .q::after{content:'';position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:9px solid var(--pink);border-bottom:0}
   .ql{position:absolute;left:74px;top:292px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pink);white-space:nowrap;z-index:3}
   .dot{position:absolute;left:92px;width:10px;height:10px;background:var(--pink);z-index:4}
@@ -47,11 +49,11 @@
 <div class="q in4"></div>
 <div class="ql in4">ONE ES|QL QUERY</div>
 <div class="tier hot in4" style="top:236px"><b>Hot</b><span>Newest data<br>Fastest storage</span></div>
-<div class="tier opt in5" style="top:296px"><b>Warm · optional</b><span>Older data<br>Queried less often</span></div>
-<div class="tier opt in5" style="top:356px"><b>Cold · optional</b><span>Searchable snapshots<br>Lower cost</span></div>
-<div class="tier frz in5" style="top:416px"><b>Frozen</b><span>Searchable snapshots<br>on object storage</span></div>
-<div class="dot in5" style="top:256px"></div><div class="dot in5" style="top:316px"></div><div class="dot in5" style="top:376px"></div><div class="dot in5" style="top:436px"></div>
-<div class="abs in5" style="left:132px;top:482px;width:440px;font-size:13px;color:var(--char)">One query, every tier. Use only the tiers you need.</div>
+<div class="tier off in5" style="top:292px"><b>Warm · optional</b><span>Use it only<br>if you need it</span></div>
+<div class="tier opt in5" style="top:348px"><b>Cold · optional</b><span>Lower-cost hardware<br>HA options with Enterprise</span></div>
+<div class="tier frz in5" style="top:404px;height:70px"><b>Frozen</b><span>Cache tier serves related data at near-hot speed<br>Object storage · searchable snapshots</span></div>
+<div class="dot in5" style="top:256px"></div><div class="dot in5" style="top:312px"></div><div class="dot in5" style="top:368px"></div><div class="dot in5" style="top:434px"></div>
+<div class="abs in5" style="left:132px;top:488px;width:440px;font-size:13px;color:var(--char)">One query, every tier. Frozen is cache-backed, not cold storage.</div>
 
 <div class="abs cap in4" style="left:640px;top:206px">Distributed in the US or around the globe</div>
 <div class="abs kib in4">Kibana · one pane of glass for analysts</div>
