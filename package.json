@@ -1,6 +1,6 @@
 {
   "name": "elastic-security-cso-overview",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "scripts": {
     "serve": "fslides serve",

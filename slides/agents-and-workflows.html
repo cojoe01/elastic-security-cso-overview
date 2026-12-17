@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Agents think. Workflows act. You decide.</title>
+<link rel="stylesheet" href="style/eweb.css">
+<style>
+  h1{font-size:46px;max-width:1136px}
+  .sub{font-size:17px;max-width:1120px;margin-top:12px}
+  .abs{position:absolute;z-index:2}
+  .cap{font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+  .cap em{font-style:normal;color:var(--pink);margin-left:8px}
+  .watch{left:72px;right:72px;top:208px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .watch .card{height:92px;padding:11px 14px;border-top:3px solid var(--c);background:#fff}
+  .watch .tag{color:var(--c);font-size:10px}
+  .watch h3{font-size:15px;font-weight:600;letter-spacing:-.3px;margin:4px 0 3px}
+  .watch p{font-size:12px;line-height:1.38;color:var(--char)}
+  .pipe{left:72px;right:72px;top:344px;display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+  .pipe .st{position:relative;height:90px;background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);padding:9px 12px}
+  .pipe .st:not(:last-child)::after{content:'\2192';position:absolute;right:-20px;top:34px;font:500 17px var(--mono);color:var(--blue)}
+  .pipe .st .k{font:600 9.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+  .pipe .st h4{font-size:14.5px;font-weight:600;letter-spacing:-.3px;margin:4px 0 3px}
+  .pipe .st p{font-size:11.5px;line-height:1.35;color:var(--grey)}
+  .pipe .st.ag{border-color:var(--ink);border-top-color:var(--pink);box-shadow:5px 5px 0 var(--pink)}
+  .pipe .st.hu{border-color:var(--ink);border-top-color:var(--ink)}
+  .key{right:72px;top:324px;display:flex;gap:18px;font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  .key i{display:inline-block;width:8px;height:8px;margin-right:6px}
+  .three{left:72px;right:72px;top:466px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .three .card{height:118px;padding:13px 18px}
+  .three .tag{color:var(--blue);margin-bottom:6px;font-size:10.5px}
+  .three h3{font-size:16.5px;font-weight:600;letter-spacing:-.4px;margin-bottom:5px}
+  .three p{font-size:12.5px;line-height:1.45;color:var(--char)}
+  .three .sb{border-color:var(--ink);box-shadow:5px 5px 0 var(--blue)}
+  .three .sp{border-color:var(--ink);box-shadow:5px 5px 0 var(--pink)}
+  .three .st2{border-color:var(--ink);box-shadow:5px 5px 0 var(--teal)}
+  .src{left:72px;top:604px;font:500 10px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--grey-l)}
+</style>
+</head>
+<body data-foot="Elastic Security CSO Overview · Agentic SOC">
+<div class="z">
+  <div class="eyebrow in1">Agentic SOC · Agent Builder, AlertZero, and Workflows</div>
+  <h1 class="in2">Agents think. Workflows act. <span class="b">You decide.</span></h1>
+  <p class="sub in3">Deterministic workflows run the repeatable steps without calling a model. Agents reason only where judgment is needed.</p>
+</div>
+
+<div class="abs cap in4" style="left:72px;top:186px">AlertZero Watches<em>Technical preview · autonomy set per Worker</em></div>
+<div class="abs watch in4">
+  <div class="card" style="--c:var(--teal)"><div class="tag">Triage Watch</div><h3>Alerts get a verdict</h3><p>Alert Triage and Attack Discovery group alerts into attacks.</p></div>
+  <div class="card" style="--c:var(--blue)"><div class="tag">Detection Watch</div><h3>Rules that improve</h3><p>Rule Tuning and Rule Coverage propose fixes for approval.</p></div>
+  <div class="card" style="--c:var(--pink)"><div class="tag">Hunt Watch</div><h3>Continuous hunting</h3><p>A Worker sweeps your data for threats on a schedule.</p></div>
+  <div class="card" style="--c:var(--orange)"><div class="tag">Forensics Watch</div><h3>Endpoint evidence</h3><p>Endpoint Analysis gathers evidence and proposes a response.</p></div>
+</div>
+<div class="abs cap in4" style="left:72px;top:318px">Example run: workflows and agents together</div>
+
+<div class="abs key in4">
+  <span><i style="background:var(--blue)"></i>Deterministic</span>
+  <span><i style="background:var(--pink)"></i>Agentic</span>
+  <span><i style="background:var(--ink)"></i>Human</span>
+</div>
+<div class="abs pipe in5">
+  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Trigger</h4><p>Attack Discovery on a schedule, or an alert</p></div>
+  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Enrich</h4><p>Loop over hosts, users, and hashes</p></div>
+  <div class="st ag" style="--c:var(--pink)"><div class="k">Agent</div><h4>Reason</h4><p>Summarize evidence into a triage verdict</p></div>
+  <div class="st hu" style="--c:var(--ink)"><div class="k">Human</div><h4>Approve</h4><p>The analyst reviews the plan</p></div>
+  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Contain</h4><p>Isolate the host, native or third-party EDR</p></div>
+  <div class="st" style="--c:var(--blue)"><div class="k">Workflow</div><h4>Record</h4><p>Open the case, notify the channel</p></div>
+</div>
+
+<div class="abs three in6">
+  <div class="card sb"><div class="tag">Workflows · the hands</div><h3>Same steps, same order, same result</h3><p>Deterministic, auditable, event-driven. Steps like if, switch, and foreach cost no model tokens, so the agent is saved for the hard part.</p></div>
+  <div class="card sp"><div class="tag">Agents · the brain</div><h3>Reason over what rules cannot</h3><p>Agent Builder agents interpret unstructured context, classify signals, and summarize, then adapt when the case is new.</p></div>
+  <div class="card st2"><div class="tag">Together</div><h3>Each can call the other</h3><p>Workflows invoke agents with an ai.agent step. Agents invoke workflows as tools. Autonomy is yours: Manual, Assisted, or Supervised.</p></div>
+</div>
+<div class="abs src in6">Sources: Elastic Security Labs, Feb and Nov 2026. Elastic blog, Mar 2026. Elastic docs.</div>
+<script src="style/eweb.js"></script>
+<script src="/js/fuckslides.js"></script>
+</body>
+</html>

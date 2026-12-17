@@ -2,80 +2,119 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Fast where it counts, cheap where it rests</title>
+<title>Land it, age it, keep it in region</title>
 <link rel="stylesheet" href="style/eweb.css">
 <style>
   h1{font-size:46px;max-width:1136px}
-  .sub{font-size:17px;max-width:1000px;margin-top:12px}
-  .abs{position:absolute;z-index:2}
-  .cap{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
-  .tier{position:absolute;left:132px;width:440px;height:50px;border:1px solid var(--blue);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:2}
-  .tier b{font-size:15px;font-weight:600}
-  .tier span{font:400 11px var(--mono);color:var(--grey);text-align:right}
-  .tier.hot{background:var(--blue);border-color:var(--blue);color:#fff}
-  .tier.hot span{color:#DCE8FB}
-  .tier.opt{border-style:dashed;background:#EAF2FF}
-  .tier.frz{background:var(--slate-l);border-color:var(--ink);box-shadow:inset 0 -26px 0 #C9D2E0}
-  .tier.off{border-style:dashed;border-color:var(--slate);background:#F5F7FA}
-  .tier.off b{color:var(--grey-l)} .tier.off span{color:var(--grey-l)}
-  .q{position:absolute;left:96px;top:236px;width:2px;height:246px;background:var(--pink);z-index:3}
-  .q::after{content:'';position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top:9px solid var(--pink);border-bottom:0}
-  .ql{position:absolute;left:74px;top:292px;writing-mode:vertical-rl;transform:rotate(180deg);font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pink);white-space:nowrap;z-index:3}
-  .dot{position:absolute;left:92px;width:10px;height:10px;background:var(--pink);z-index:4}
-  .kib{left:790px;top:230px;width:300px;height:42px;border:1px solid var(--ink);background:#fff;box-shadow:6px 6px 0 var(--blue);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;z-index:3}
-  .cl{position:absolute;top:340px;width:170px;height:112px;border:1px solid var(--ink);background:#fff;padding:9px 11px;z-index:3}
-  .cl .tag{font-size:10.5px;margin-bottom:7px}
-  .cl div.m{height:22px;margin-bottom:5px;font:500 10px/22px var(--mono);padding:0 8px;letter-spacing:.04em;text-transform:uppercase}
-  .cl .h{background:var(--blue);color:#fff}
-  .cl .f{background:var(--slate-l);color:var(--char)}
-  .three{left:72px;right:72px;top:526px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .three .card{padding:12px 18px;height:96px}
-  .three h4{font-size:15px;font-weight:600;letter-spacing:-.3px;margin:5px 0 3px}
-  .three p{font-size:12.5px;line-height:1.4;color:var(--char)}
-  svg.ln{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
-  .lbl{font:600 10px var(--mono);letter-spacing:.08em;fill:var(--blue);text-transform:uppercase}
-  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
-  .dot{animation:pulse 2.4s ease-in-out 2s infinite}
+  .sub{font-size:17px;max-width:1120px;margin-top:12px}
+  #art{position:absolute;left:0;top:0;width:1280px;height:720px;z-index:2;overflow:visible}
+  #art text{font-family:var(--sans)}
+  #art .m{font-family:var(--mono)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hand{transform-box:fill-box;transform-origin:0% 100%;animation:spin 6s linear infinite}
 </style>
 </head>
 <body data-foot="Elastic Security CSO Overview · Platform">
 <div class="z">
   <div class="eyebrow in1">Platform · Speed, scale, flexibility</div>
-  <h1 class="in2">Fast where it counts. <span class="b">Cheap where it rests.</span></h1>
-  <p class="sub in3">Hot to frozen in one cluster, one query across every tier, and one pane of glass across every region.</p>
+  <h1 class="in2">Land it. Age it. <span class="b">Keep it in region.</span></h1>
+  <p class="sub in3">Data lands hot, ages on its own schedule to low-cost storage, and stays in region. One search reaches it all.</p>
 </div>
-
-<div class="abs cap in4" style="left:132px;top:206px">One cluster · four tiers · one query</div>
-<div class="q in4"></div>
-<div class="ql in4">ONE ES|QL QUERY</div>
-<div class="tier hot in4" style="top:236px"><b>Hot</b><span>Newest data<br>Fastest storage</span></div>
-<div class="tier off in5" style="top:292px"><b>Warm · optional</b><span>Use it only<br>if you need it</span></div>
-<div class="tier opt in5" style="top:348px"><b>Cold · optional</b><span>Lower-cost hardware<br>HA options with Enterprise</span></div>
-<div class="tier frz in5" style="top:404px;height:70px"><b>Frozen</b><span>Cache tier serves related data at near-hot speed<br>Object storage · searchable snapshots</span></div>
-<div class="dot in5" style="top:256px"></div><div class="dot in5" style="top:312px"></div><div class="dot in5" style="top:368px"></div><div class="dot in5" style="top:434px"></div>
-<div class="abs in5" style="left:132px;top:488px;width:440px;font-size:13px;color:var(--char)">One query, every tier. Frozen is cache-backed, not cold storage.</div>
-
-<div class="abs cap in4" style="left:640px;top:206px">Distributed in the US or around the globe</div>
-<div class="abs kib in4">Kibana · one pane of glass for analysts</div>
-<svg class="ln in5" width="1280" height="720" viewBox="0 0 1280 720">
-  <g stroke="#0B64DD" stroke-width="1.5" fill="none" stroke-dasharray="4 4">
-    <path d="M 940 272 V 306 H 725 V 340"/>
-    <path d="M 940 272 V 340"/>
-    <path d="M 940 272 V 306 H 1123 V 340"/>
-  </g>
-  <text class="lbl" x="950" y="298">Cross-cluster search</text>
-</svg>
-<div class="cl in5" style="left:640px"><div class="tag">Region A</div><div class="m h">Hot</div><div class="m f">Frozen</div></div>
-<div class="cl in5" style="left:839px"><div class="tag">Region B</div><div class="m h">Hot</div><div class="m f">Frozen</div></div>
-<div class="cl in5" style="left:1038px"><div class="tag">Region C</div><div class="m h">Hot</div><div class="m f">Frozen</div></div>
-<div class="abs in5" style="left:640px;top:462px;width:568px;font-size:13px;color:var(--char)">Data stays in its region. The query reaches all of it, so a global team sees one picture.</div>
-
-<div class="abs three in6">
-  <div class="card"><div class="tag">Performance and cost</div><h4>Hot for speed, frozen for retention</h4><p>Long retention stays searchable on object storage.</p></div>
-  <div class="card"><div class="tag">Open schema</div><h4>ECS meets OpenTelemetry</h4><p>ECS was donated to OpenTelemetry and is converging with its semantic conventions.</p></div>
-  <div class="card"><div class="tag">Open standards</div><h4>Interoperable by design</h4><p>OpenTelemetry ingest and open APIs plug into your tools.</p></div>
-</div>
+<svg id="art" viewBox="0 0 1280 720"></svg>
 <script src="style/eweb.js"></script>
 <script src="/js/fuckslides.js"></script>
+<script>
+(function(){
+  const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('art');
+  const BLUE = '#0B64DD', BLUED = '#0A4FB0', TEAL = '#02BCB7', INK = '#1D1E24', GREY = '#69707D', SLATE = '#B5BFCE', SLATEL = '#DDE3EC', LINE = '#D3DAE6', PINK = '#F04E98';
+  function el(n, a, p, t){ const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; (p || svg).appendChild(e); return e; }
+  function g(cls, p){ const e = el('g', {}, p); if (cls) e.setAttribute('class', cls); return e; }
+  function txt(p, x, y, s, o){ o = o || {}; return el('text', Object.assign({x, y, 'font-size': o.size || 13, 'font-weight': o.w || 500, fill: o.fill || INK, 'text-anchor': o.a || 'middle', class: o.m ? 'm' : '', 'letter-spacing': o.ls || 0}, o.extra || {}), p, s); }
+  function cyl(p, cx, cy, w, h, o){
+    o = o || {}; const rx = w / 2, ry = Math.max(6, w * .17), top = cy - h / 2 + ry, bot = cy + h / 2 - ry;
+    const body = o.body || SLATE, cap = o.cap || '#fff', st = o.stroke || INK, dash = o.dash ? {'stroke-dasharray': '4 3'} : {};
+    el('path', Object.assign({d: `M${cx - rx},${top} L${cx - rx},${bot} A${rx},${ry} 0 0 0 ${cx + rx},${bot} L${cx + rx},${top} Z`, fill: body, stroke: st, 'stroke-width': 1.2}, dash), p);
+    el('ellipse', Object.assign({cx, cy: top, rx, ry, fill: cap, stroke: st, 'stroke-width': 1.2}, dash), p);
+  }
+  function clock(p, cx, cy, r, lab){
+    el('circle', {cx, cy, r, fill: '#fff', stroke: INK, 'stroke-width': 1.3}, p);
+    el('line', {x1: cx, y1: cy, x2: cx, y2: cy - r + 5, stroke: INK, 'stroke-width': 1.3}, p);
+    const h = el('line', {x1: cx, y1: cy, x2: cx + r - 6, y2: cy, stroke: BLUE, 'stroke-width': 1.6, class: 'hand'}, p);
+    el('rect', {x: cx - 2, y: cy - r - 5, width: 4, height: 3, fill: INK}, p);
+    if (lab) txt(p, cx, cy - r - 12, lab, {size: 10, w: 600, fill: BLUE, m: 1, ls: 1.2});
+  }
+  function arrow(p, x1, y, x2, col, dash){ el('line', Object.assign({x1, y1: y, x2, y2: y, stroke: col || INK, 'stroke-width': 1.4}, dash ? {'stroke-dasharray': '4 4'} : {}), p); el('path', {d: `M${x2},${y} l-7,-4 l0,8 z`, fill: col || INK}, p); }
+
+  /* ---------- row A: one deployment, the lifecycle ---------- */
+  const A = g('in4', el('g', {transform: 'translate(0,-6)'}));
+  txt(A, 510, 214, 'EACH INDEX AGES ON ITS OWN SCHEDULE · INDEX LIFECYCLE MANAGEMENT', {size: 10.5, w: 600, fill: GREY, m: 1, ls: 1.2});
+  el('line', {x1: 250, y1: 224, x2: 770, y2: 224, stroke: LINE, 'stroke-width': 1}, A);
+  // any source
+  el('rect', {x: 72, y: 294, width: 92, height: 36, fill: '#fff', stroke: INK, 'stroke-width': 1.2}, A);
+  txt(A, 118, 317, 'Any source', {size: 13, w: 600});
+  arrow(A, 164, 312, 244, INK);
+  // hot
+  cyl(A, 290, 312, 64, 84, {body: BLUE, cap: '#7FB0F2', stroke: BLUED});
+  txt(A, 290, 372, 'Hot', {size: 15, w: 600, fill: BLUE});
+  txt(A, 290, 389, 'Land and search now', {size: 11, fill: GREY});
+  // noise
+  el('path', {d: 'M262,356 C248,372 236,380 226,392', fill: 'none', stroke: GREY, 'stroke-width': 1.2, 'stroke-dasharray': '2 3'}, A);
+  el('path', {d: 'M215,396 l12,-2 l-3,10 z', fill: GREY}, A);
+  el('rect', {x: 188, y: 404, width: 22, height: 18, fill: '#fff', stroke: GREY, 'stroke-width': 1.2}, A);
+  el('line', {x1: 185, y1: 404, x2: 213, y2: 404, stroke: GREY, 'stroke-width': 1.6}, A);
+  txt(A, 199, 436, 'Drop noise', {size: 10.5, fill: GREY, m: 1});
+  // ILM 1
+  arrow(A, 328, 312, 360, INK); clock(A, 378, 312, 15, 'ILM'); arrow(A, 394, 312, 440, INK);
+  // warm (optional, greyed)
+  cyl(A, 470, 312, 56, 70, {body: '#F5F7FA', cap: '#fff', stroke: SLATE, dash: 1});
+  txt(A, 470, 366, 'Warm', {size: 14, w: 600, fill: '#98A2B3'});
+  txt(A, 470, 382, 'optional', {size: 10.5, fill: '#98A2B3', m: 1});
+  arrow(A, 500, 312, 528, SLATE, 1); clock(A, 546, 312, 15); arrow(A, 562, 312, 606, INK);
+  // cold
+  cyl(A, 650, 312, 88, 98, {body: SLATEL, cap: '#fff', stroke: INK});
+  txt(A, 650, 378, 'Cold', {size: 15, w: 600, fill: '#02857F'});
+  txt(A, 650, 395, 'Lower-cost hardware', {size: 11, fill: GREY});
+  txt(A, 650, 409, 'HA options with Enterprise', {size: 10.5, fill: GREY, m: 1});
+  arrow(A, 700, 312, 728, INK); clock(A, 746, 312, 15); arrow(A, 762, 312, 872, INK);
+  // frozen: big ring with stacked cylinders
+  el('circle', {cx: 990, cy: 312, r: 108, fill: '#F5F7FA', stroke: '#C9D6EA', 'stroke-width': 2.5}, A);
+  cyl(A, 954, 330, 84, 112, {body: SLATE, cap: '#EEF1F6', stroke: INK});
+  cyl(A, 1024, 300, 96, 130, {body: SLATE, cap: '#EEF1F6', stroke: INK});
+  el('rect', {x: 915, y: 192, width: 150, height: 24, fill: '#fff', stroke: INK, 'stroke-width': 1.2}, A);
+  txt(A, 990, 208, 'SEARCHABLE ARCHIVE', {size: 10, w: 600, m: 1, ls: 1.2});
+  txt(A, 990, 440, 'Frozen', {size: 15, w: 600, fill: GREY});
+  txt(A, 990, 457, 'Cache tier over object storage', {size: 11, fill: GREY});
+  txt(A, 990, 471, 'Related data served at near-hot speed', {size: 10.5, fill: GREY, m: 1});
+  // retention chip
+  el('rect', {x: 1112, y: 282, width: 96, height: 60, fill: '#EAF2FF', stroke: BLUE, 'stroke-width': 1.2}, A);
+  txt(A, 1160, 308, 'Retention', {size: 12.5, w: 600, fill: BLUE});
+  txt(A, 1160, 325, 'requirement met', {size: 11, fill: BLUE});
+  // cost-down caption
+  txt(A, 510, 447, 'Cost per GB falls. Retention grows. Search never leaves.', {size: 11.5, w: 500, fill: GREY});
+  // flowing data dots
+  [0, 1.4, 2.8].forEach(d => { const c = el('circle', {r: 4, fill: PINK, opacity: 0}, A); const am = el('animateMotion', {dur: '4.2s', begin: (2 + d) + 's', repeatCount: 'indefinite', path: 'M170,312 L880,312'}, c); el('animate', {attributeName: 'opacity', values: '0;1;1;0', dur: '4.2s', begin: (2 + d) + 's', repeatCount: 'indefinite'}, c); });
+
+  /* ---------- row B: many deployments, one pane ---------- */
+  const B = g('in5', el('g', {transform: 'translate(0,-30)'}));
+  txt(B, 72, 508, 'MANY DEPLOYMENTS · DATA STAYS IN REGION · ONE VIEW', {size: 10.5, w: 600, fill: GREY, m: 1, ls: 1.2, a: 'start'});
+  el('rect', {x: 482, y: 516, width: 340, height: 34, fill: BLUE}, B);
+  el('rect', {x: 476, y: 510, width: 340, height: 34, fill: '#fff', stroke: INK, 'stroke-width': 1.2}, B);
+  txt(B, 646, 532, 'Kibana · one pane of glass · cross-cluster search', {size: 13, w: 600});
+  const R = [['US', 72], ['EU', 475], ['APAC', 878]];
+  R.forEach(([n, x]) => {
+    const cx = x + 165;
+    el('path', {d: `M646,544 V566 H${cx} V582`, fill: 'none', stroke: BLUE, 'stroke-width': 1.5, 'stroke-dasharray': '4 4'}, B);
+    el('rect', {x, y: 582, width: 330, height: 70, fill: '#fff', stroke: INK, 'stroke-width': 1.2}, B);
+    txt(B, x + 14, 600, 'DEPLOYMENT · ' + n, {size: 10, w: 600, m: 1, ls: 1, a: 'start', fill: BLUE});
+    cyl(B, x + 48, 631, 28, 36, {body: BLUE, cap: '#7FB0F2', stroke: BLUED});
+    arrow(B, x + 68, 632, x + 102, INK);
+    clock(B, x + 120, 632, 10);
+    arrow(B, x + 132, 632, x + 160, INK);
+    cyl(B, x + 186, 633, 44, 46, {body: SLATE, cap: '#EEF1F6', stroke: INK});
+    txt(B, x + 214, 628, 'Own storage', {size: 11.5, w: 600, a: 'start'});
+    txt(B, x + 214, 643, 'stays in region', {size: 11, fill: GREY, a: 'start'});
+  });
+})();
+</script>
 </body>
 </html>

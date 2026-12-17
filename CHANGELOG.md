@@ -14,6 +14,18 @@ Versioning: while iterating, bump the minor for a batch of slide changes (0.1.0 
 
 `version.html` is listed in `disabled` in `fslides.config.js`, so it never shows in the player or the PDF.
 
+## 0.5.0 (2026-12-16)
+
+Changed
+- Who is Elastic: new title and subtitle ("High stakes. Real results."), left panel removed, six customer cards kept and enlarged.
+- Timeline: rebuilt as four era columns (2010 to 2018 Build it yourself, 2019 to 2020 A known schema, 2021 to 2023 One agent, XDR, 2024 to 2026 AI and agents). Every item from the track record screenshots is kept, plus ECS 1.0 as the pivot, Elastic Security unified, and the 2024 to 2026 releases. Headline: security is not new here, 16 years of it.
+- Speed and scale redrawn: data lands hot, ILM moves it on its own schedule through optional warm, cold, and a cache-backed frozen tier until retention is met, and individual regional deployments keep their own data, reached through cross-cluster search. Inspired by the Optimize Resources screenshot.
+- XDR is now slide 7 and Your AI, your ingest is slide 8.
+- Agentic slide and Workflows slide consolidated into one: AlertZero Watches, the deterministic plus agentic example run, and the hands, brain, together cards.
+
+Removed
+- agents-and-analysts.html and workflows-deterministic.html (merged into agents-and-workflows.html).
+
 ## 0.4.0 (2026-12-16)
 
 Added
